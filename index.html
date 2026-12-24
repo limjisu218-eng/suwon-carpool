@@ -632,11 +632,20 @@ const DataAdapter = {
 };
 
 /* ── 2-2. 실시간 동기화 엔진 ─────────────────────────── */
+/* 쓰기 모음: 같은 동작에서 saveBookings(); saveCar(); 처럼 연달아 부른 패치를 한 번의 update 로 묶는다.
+   (한 번의 update → 서버 에코도 한 번 → 앞선 쓰기의 에코가 뒤따르는 지역 상태 변경을 덮어쓰는 경쟁을 막는다) */
+let fbPending = null, fbFlushTimer = null;
 function fbUpdate(updates) {
   const keys = Object.keys(updates || {});
   if (!keys.length) return;
   if (!fbRoot) { try { DataAdapter.saveLocalSnapshot(); } catch (e) {} return; }
-  try { fbRoot.update(updates); } catch (e) { console.warn('fb update failed', e); }
+  if (!fbPending) fbPending = {};
+  Object.assign(fbPending, updates);
+  if (fbFlushTimer) return;
+  fbFlushTimer = setTimeout(() => {
+    const u = fbPending; fbPending = null; fbFlushTimer = null;
+    try { fbRoot.update(u); } catch (e) { console.warn('fb update failed', e); }
+  }, 0);
 }
 // 현재 배열 vs 마지막 서버 맵 → 바뀐 필드만 경로별 패치 (다른 사람이 고친 다른 필드는 건드리지 않는다)
 function diffNodes(curArr, srvMap, base) {
