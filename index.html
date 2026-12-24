@@ -80,8 +80,21 @@ h1,h2,h3,p{margin:0;}
 #zoombox button:active{background:#F1F1EE;}
 
 /* ── 바텀시트 공통 ─────────────────────────────── */
-#sheet{position:absolute; left:0; right:0; bottom:0; z-index:20; background:var(--sheet); border-radius:22px 22px 0 0; box-shadow:0 -10px 32px rgba(15,23,42,.18); display:flex; flex-direction:column; max-height:72dvh; overflow:hidden;}
-#sheet::before{content:""; flex:none; display:block; width:36px; height:4px; border-radius:2px; background:#D9D7D1; margin:8px auto 0;}
+#sheet{position:absolute; left:0; right:0; bottom:0; z-index:20; background:var(--sheet); border-radius:22px 22px 0 0; box-shadow:0 -10px 32px rgba(15,23,42,.18); display:flex; flex-direction:column; max-height:72dvh; overflow:hidden; transition:height .2s ease, max-height .2s ease;}
+#sheet.dragging{transition:none !important;}
+#sheet.collapsed{max-height:none; height:auto;}
+#sheet.expanded{max-height:none; height:88dvh;}
+#sheetGrip{flex:none; position:relative; display:flex; flex-direction:column; align-items:center; padding:8px 46px 4px; cursor:grab; touch-action:none; -webkit-user-select:none; user-select:none;}
+#sheetGrip:active{cursor:grabbing;}
+#sheetGrip .grip-pill{display:block; width:40px; height:5px; border-radius:3px; background:#C9C6BE;}
+#sheetGrip .sheet-mini{display:none; max-width:100%; font-size:12.5px; font-weight:800; color:var(--char); padding:6px 2px 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.2px;}
+#sheet.collapsed #sheetGrip .sheet-mini{display:block;}
+#sheet.collapsed .sheet-content{display:none;}
+#sheetToggle{position:absolute; right:12px; top:4px; width:34px; height:34px; border:0; border-radius:50%; background:#F1F1EE; color:var(--char); display:grid; place-items:center; cursor:pointer; padding:0;}
+#sheetToggle svg{transition:transform .2s ease;}
+#sheet.expanded #sheetToggle svg{transform:rotate(180deg);}
+#sheet.collapsed #sheetToggle svg{transform:rotate(180deg);}
+.sheet-content{display:flex; flex-direction:column; min-height:0; flex:1 1 auto; overflow:hidden;}
 .sheet-scroll{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:8px 18px 16px; -webkit-overflow-scrolling:touch;}
 .sheet-foot{flex:none; display:flex; gap:10px; align-items:center; padding:10px 18px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:#fff;}
 
@@ -357,6 +370,57 @@ h1,h2,h3,p{margin:0;}
 @keyframes up{from{transform:translateY(40px); opacity:.5} to{transform:none; opacity:1}}
 @keyframes pop{from{transform:scale(.95); opacity:0} to{transform:none; opacity:1}}
 @media (prefers-reduced-motion: reduce){ *{animation-duration:.01ms !important; transition-duration:.01ms !important;} }
+
+/* ── 실시간 연결 상태 · 긴급 공지 · 알림 배너 ───── */
+#subbar{position:absolute; top:calc(52px + env(safe-area-inset-top)); left:10px; right:10px; z-index:31; display:flex; align-items:center; gap:6px; pointer-events:none;}
+#subbar > *{pointer-events:auto;}
+.rt-pill{display:inline-flex; align-items:center; gap:5px; background:rgba(255,255,255,.96); border-radius:999px; padding:5px 10px; font-size:11.5px; font-weight:800; color:#4B5563; box-shadow:0 2px 8px rgba(15,23,42,.16); white-space:nowrap; flex:none;}
+.rt-pill i{width:8px; height:8px; border-radius:50%; background:#9CA3AF; display:block; flex:none;}
+.rt-pill.on{color:var(--green-d);}
+.rt-pill.on i{background:#16A34A; box-shadow:0 0 0 3px rgba(22,163,74,.18);}
+.rt-pill.wait i{background:#D97706; animation:blink 1s infinite;}
+@keyframes blink{50%{opacity:.35}}
+#noticeBar{flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:6px; background:#B42318; color:#fff; border-radius:12px; padding:8px 12px; font-size:12.5px; font-weight:800; box-shadow:0 4px 14px rgba(180,35,24,.35); white-space:nowrap; overflow:hidden;}
+#noticeBar .nb-ic{flex:none;}
+#noticeBar #noticeText{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1 1 auto;}
+#noticeBar[hidden]{display:none;}
+#alertBar{position:absolute; left:10px; right:10px; top:calc(8px + env(safe-area-inset-top)); z-index:90; background:#111827; color:#fff; border-radius:15px; padding:13px 44px 13px 15px; font-size:14.5px; font-weight:800; line-height:1.4; box-shadow:0 10px 28px rgba(0,0,0,.35); transform:translateY(-180%); opacity:0; transition:transform .25s ease, opacity .2s ease; pointer-events:none;}
+#alertBar.show{transform:translateY(0); opacity:1; pointer-events:auto;}
+#alertBar .ab-close{position:absolute; right:8px; top:50%; transform:translateY(-50%); width:30px; height:30px; border:0; border-radius:50%; background:rgba(255,255,255,.16); color:#fff; font-size:14px; cursor:pointer;}
+#bellBtn{width:38px; height:38px; border-radius:50%; border:0; background:#fff; box-shadow:0 3px 12px rgba(15,23,42,.16); display:grid; place-items:center; cursor:pointer; color:var(--char); font-size:17px; padding:0; line-height:1;}
+#bellBtn.off{color:#9AA1AC; opacity:.75;}
+.notice-edit{display:flex; gap:8px; margin-top:10px;}
+.notice-edit input{flex:1; min-width:0; height:48px; border-radius:12px; border:1.5px solid #E2E0DA; background:#FBFAF8; padding:0 13px; font-family:inherit; font-size:15px; color:var(--ink);}
+.notice-edit input:focus{outline:none; border-color:var(--green); background:#fff;}
+/* 기사님 화면 배너 · 1줄 쪽지 */
+.driver-banner{display:flex; align-items:center; gap:8px; background:linear-gradient(135deg,#0F5132,#146C43); color:#fff; border-radius:14px; padding:10px 14px; margin-bottom:10px; box-shadow:0 4px 12px rgba(15,81,50,.22);}
+.driver-banner b{font-size:15px; font-weight:900; letter-spacing:-.2px; white-space:nowrap;}
+.driver-banner span{font-size:12px; opacity:.9; font-weight:700; margin-left:auto; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.carnote{margin-top:8px; padding-top:8px; border-top:1px solid #ECE9E2;}
+.carnote-lbl{font-size:12px; font-weight:800; color:#374151; margin-bottom:5px;}
+.carnote-lbl span{font-weight:600; color:var(--faint); font-size:11px;}
+.carnote-row{display:flex; gap:6px; align-items:center;}
+.carnote-row input{flex:1 1 auto; min-width:0; height:40px; border-radius:10px; border:1.5px solid #E2E0DA; background:#fff; padding:0 10px; font-family:inherit; font-size:13.5px; color:var(--ink);}
+.carnote-row input:focus{outline:none; border-color:var(--green);}
+.mini-btn{flex:none; height:40px; padding:0 12px; border:0; border-radius:10px; background:var(--green); color:#fff; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer;}
+.mini-btn:active{background:var(--green-d);}
+.notebox{margin-top:12px; border-radius:14px; background:#F7F6F2; border:1.5px solid #ECE9E2; padding:11px 13px;}
+.notebox.carnote-view{background:#EDF6F1; border-color:#BFDDCB;}
+.notebox .nb-t{font-size:12px; font-weight:800; color:#374151; margin-bottom:3px;}
+.notebox.carnote-view .nb-v{font-size:14.5px; font-weight:800; color:var(--green-d); line-height:1.4; word-break:break-word;}
+.notebox .nb-cur{font-size:12px; color:var(--muted); margin-top:5px; word-break:break-word; font-weight:700;}
+.chip-notes{margin-top:8px; display:flex; flex-direction:column; gap:5px;}
+.chip-note{font-size:12.5px; font-weight:700; color:#374151; background:#F7F6F2; border-radius:9px; padding:7px 10px; line-height:1.4; word-break:break-word;}
+.chip-note b{color:var(--green-d); font-weight:900; margin-right:5px;}
+/* 관리자 PIN */
+.pin-dots{display:flex; justify-content:center; gap:14px; margin:14px 0 6px;}
+.pin-dots i{width:16px; height:16px; border-radius:50%; background:#E7E5DF; display:block; transition:background .12s, transform .12s;}
+.pin-dots i.on{background:var(--green); transform:scale(1.1);}
+.pin-err{text-align:center; font-size:12.5px; font-weight:800; color:var(--danger); margin-top:4px;}
+.pin-pad{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:12px;}
+.pin-key{height:54px; border-radius:13px; border:1.5px solid #E7E5DF; background:#FBFAF8; font-family:inherit; font-size:20px; font-weight:900; color:var(--ink); cursor:pointer;}
+.pin-key:active{background:#EDF6F1; border-color:var(--green);}
+.pin-key.wide{font-size:14px; font-weight:800; color:var(--muted);}
 </style>
 </head>
 <body>
@@ -373,9 +437,16 @@ h1,h2,h3,p{margin:0;}
         <button id="tabPassenger" role="tab" data-mode="passenger">탑승자</button>
         <button id="tabAdmin" role="tab" data-mode="admin">관리자</button>
       </div>
+      <button id="bellBtn" aria-label="알림음 켜기·끄기" aria-pressed="true" title="알림음 ON">🔔</button>
       <button id="menuBtn" aria-label="메뉴"></button>
     </div>
   </div>
+
+  <div id="subbar">
+    <span id="rtPill" class="rt-pill"><i></i><span id="rtTxt">연결 중…</span></span>
+    <div id="noticeBar" hidden><span class="nb-ic">📢</span><span id="noticeText"></span></div>
+  </div>
+  <div id="alertBar" role="alert" aria-live="assertive"></div>
 
   <div id="zoombox" aria-label="지도 확대·축소">
     <button data-map="zin" aria-label="확대">+</button>
@@ -392,6 +463,8 @@ h1,h2,h3,p{margin:0;}
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 'use strict';
 /* =====================================================================
@@ -463,75 +536,338 @@ function roughEtaMin(km) { return Math.max(1, Math.ceil(km * ROAD_FACTOR / SPEED
 function fmtMin(m) { return m >= 60 ? `${Math.floor(m / 60)}시간${m % 60 ? ' ' + (m % 60) + '분' : ''}` : `${m}분`; }
 function hhmm(d) { return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
 
-/* ── 2. 데이터 어댑터 (localStorage) ─────────────────
-   화면 코드는 아래 DataAdapter 만 사용한다.
-   외부 웹 배포 시: 이 객체의 load/save 들을 Firestore 등 서버 구현으로
-   교체하면 UI 흐름은 그대로 재사용할 수 있다. localStorage 키는 항목별로 분리. */
+/* ── 2. 실시간 DB (Firebase Realtime Database · 무료 Spark) + 로컬 캐시 ──
+   · 모든 접속자(관리자·기사·탑승자)가 `carpool` 한 경로를 on('value') 로 구독한다.
+   · 쓰기는 "바뀐 필드만" 경로별 update() 로 보내 서로 덮어쓰지 않는다.
+   · 예약 추가는 push 키, 번호표(seq)는 transaction — 동시 접속에도 번호가 겹치지 않는다.
+   · 1~10호차 상태·GPS·좌석, 예약, 시간대, 1줄 쪽지, 긴급 공지, 관리자 PIN 이 모두 여기서 동기화된다. */
+const FB_CONFIG = {
+  apiKey: 'AIzaSyA8Cl2lx_ITVU7LJ6lIeH87nSkgN2PCshE',
+  authDomain: 'suwon-carpool-1230.firebaseapp.com',
+  databaseURL: 'https://suwon-carpool-1230-default-rtdb.asia-southeast1.firebasedatabase.app',
+  projectId: 'suwon-carpool-1230',
+  storageBucket: 'suwon-carpool-1230.firebasestorage.app',
+  messagingSenderId: '711896642456',
+  appId: '1:711896642456:web:4d79958d18edbea1c671ed'
+};
+const CACHE_KEY = 'suwonCarpool.cache.v2';
 const KEYS = {
-  bookings: 'suwonCarpool.bookings.v1',
-  cars: 'suwonCarpool.cars.v2',
-  seq: 'suwonCarpool.seq.v1',
   myBooking: 'suwonCarpool.myBooking.v1',
   stops: 'suwonCarpool.stops.v1'
 };
 const MODE_KEY = 'suwonCarpool.mode.session';
 const SELCAR_KEY = 'suwonCarpool.selcar.v1';
+const AUTH_KEY = 'suwonCarpool.adminAuth.session';
+const SOUND_KEY = 'suwonCarpool.sound.v1';
+const DEFAULT_PIN = '1230';
+
+let fbRoot = null;                                       // Firebase 'carpool' ref (SDK 없으면 null → 로컬 전용)
+let serverMap = { raw: null, bookings: {}, cars: {}, stopTimes: {}, meta: {}, notes: {} }; // 마지막 서버 스냅숏
+let remoteStarted = false;                               // 첫 원격 스냅숏 수신 여부
+
+const toMap = arr => { const m = {}; (arr || []).forEach(x => { if (x && x.id) m[x.id] = x; }); return m; };
+const mapToArr = m => Object.keys(m || {}).map(k => Object.assign({}, m[k], { id: (m[k] && m[k].id) || k }));
+const carNoOf = c => parseInt(String((c && c.label) || '').replace(/[^0-9]/g, ''), 10) || 0;
+
+function seedCars() {
+  const now = Date.now();
+  const carSeed = [
+    ['흰색', '레이', 4], ['검정', '쏘렌토', 6], ['흰색', '카니발', 7], ['은색', '그랜저', 4], ['흰색', '스타리아', 8],
+    ['검정', '셀토스', 5], ['흰색', '투싼', 5], ['파랑', '아반떼', 4], ['흰색', 'K5', 4], ['흰색', '솔라티', 12]
+  ];
+  return carSeed.map(([color, model, seats], i) => ({
+    id: 'car' + (i + 1), label: (i + 1) + '호차', name: `${i + 1}호차 ${color} ${model}`, color, model, seats,
+    dir: 'toCampus', status: 'idle', currentStop: null, tripPax: 0, tripWalkin: 0, tripFrom: null, lastUpdate: now,
+    gpsSharing: false, lat: null, lng: null, gpsUpdatedAt: null
+  }));
+}
+function seedStopTimes() { const o = {}; STOPS.forEach(s => { o[s.id] = TIME_SLOTS.slice(); }); return o; }
+
+function normalizeRemote(raw) {
+  raw = raw || {};
+  const st = raw.stopTimes && typeof raw.stopTimes === 'object' ? raw.stopTimes : {};
+  const stopTimes = {};
+  STOPS.forEach(s => {
+    const v = st[s.id];
+    const cur = Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.keys(v).filter(k => v[k]) : null);
+    stopTimes[s.id] = TIME_SLOTS.filter(t => !cur || cur.includes(t));
+  });
+  const meta = raw.meta || {};
+  const noticeObj = meta.notice && typeof meta.notice === 'object' ? meta.notice : null;
+  return {
+    bookings: mapToArr(raw.bookings).sort((a, b) => (a.no || 0) - (b.no || 0) || (a.createdAt || 0) - (b.createdAt || 0)),
+    cars: mapToArr(raw.cars).sort((a, b) => carNoOf(a) - carNoOf(b) || String(a.id).localeCompare(String(b.id))),
+    seq: typeof meta.seq === 'number' ? meta.seq : 1,
+    stopTimes,
+    adminPin: String(meta.adminPin || DEFAULT_PIN),
+    notice: noticeObj && noticeObj.text ? noticeObj : null,
+    carNotes: (raw.notes && raw.notes.car) || {},
+    bookingNotes: (raw.notes && raw.notes.booking) || {}
+  };
+}
 
 const DataAdapter = {
   _get(k, fb) { try { const raw = localStorage.getItem(k); return raw == null ? fb : JSON.parse(raw); } catch (e) { return fb; } },
   _set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   _del(k) { try { localStorage.removeItem(k); } catch (e) {} },
 
+  // 즉시 표시용: 마지막 원격 스냅숏 캐시 → 없으면 시드(대기 0명)
   load() {
-    const bookings = this._get(KEYS.bookings, null);
-    let stopTimes = this._get(KEYS.stops, null);
-    if (!stopTimes || typeof stopTimes !== 'object') { stopTimes = this.seedStopTimes(); this._set(KEYS.stops, stopTimes); }
-    STOPS.forEach(s => { const cur = Array.isArray(stopTimes[s.id]) ? stopTimes[s.id] : null; stopTimes[s.id] = TIME_SLOTS.filter(t => !cur || cur.includes(t)); });
-    this._set(KEYS.stops, stopTimes);
-    if (!bookings) { const s = this.seed(); this._set(KEYS.bookings, s.bookings); this._set(KEYS.cars, s.cars); this._set(KEYS.seq, s.seq); return { ...s, myId: null, stopTimes, fresh: true }; }
-    let cars = this._get(KEYS.cars, null);
-    if (!Array.isArray(cars) || !cars.length) { cars = this.seed().cars; this._set(KEYS.cars, cars); }
-    const seq = this._get(KEYS.seq, 1);
-    const myId = this._get(KEYS.myBooking, null);
-    return { bookings, cars, seq, myId, stopTimes };
+    const cache = this._get(CACHE_KEY, null);
+    if (cache && cache.cars && Object.keys(cache.cars).length) return normalizeRemote(cache);
+    return { bookings: [], cars: seedCars(), seq: 1, stopTimes: seedStopTimes(), adminPin: DEFAULT_PIN, notice: null, carNotes: {}, bookingNotes: {} };
   },
-  saveBookings(b) { this._set(KEYS.bookings, b); },
-  saveCars(c) { this._set(KEYS.cars, c); },
-  saveSeq(n) { this._set(KEYS.seq, n); },
-  saveStopTimes(t) { this._set(KEYS.stops, t); },
-  seedStopTimes() { const o = {}; STOPS.forEach(s => { o[s.id] = TIME_SLOTS.slice(); }); return o; },
+  saveCache(raw) { this._set(CACHE_KEY, raw); },
+  saveLocalSnapshot() {
+    this._set(CACHE_KEY, {
+      bookings: toMap(state.bookings), cars: toMap(state.cars), stopTimes: state.stopTimes,
+      meta: { seq: state.seq, adminPin: state.adminPin, notice: state.notice },
+      notes: { car: state.carNotes, booking: state.bookingNotes }
+    });
+  },
   saveMyBookingId(id) { if (id == null) this._del(KEYS.myBooking); else this._set(KEYS.myBooking, id); },
+  loadMyBookingId() { return this._get(KEYS.myBooking, null); },
   saveSelectedCar(id) { this._set(SELCAR_KEY, id); },
-  loadSelectedCar() { return this._get(SELCAR_KEY, null); },
-  resetToSeed() {
-    const s = this.seed();
-    const stopTimes = this.seedStopTimes();
-    this._set(KEYS.bookings, s.bookings); this._set(KEYS.cars, s.cars); this._set(KEYS.seq, s.seq); this._set(KEYS.stops, stopTimes); this._del(KEYS.myBooking);
-    return { ...s, myId: null, stopTimes };
-  },
-  seed() {
-    const now = Date.now();
-    const carSeed = [
-      ['흰색', '레이', 4],
-      ['검정', '쏘렌토', 6],
-      ['흰색', '카니발', 7],
-      ['은색', '그랜저', 4],
-      ['흰색', '스타리아', 8],
-      ['검정', '셀토스', 5],
-      ['흰색', '투싼', 5],
-      ['파랑', '아반떼', 4],
-      ['흰색', 'K5', 4],
-      ['흰색', '솔라티', 12]
-    ];
-    const cars = carSeed.map(([color, model, seats], i) => ({
-      id: 'car' + (i + 1), label: (i + 1) + '호차', name: `${i + 1}호차 ${color} ${model}`, color, model, seats,
-      status: 'idle', currentStop: null, tripPax: 0, tripWalkin: 0, tripFrom: null, lastUpdate: now,
-      gpsSharing: false, lat: null, lng: null, gpsUpdatedAt: null
-    }));
-    // 초기에는 예약·대기 0명 (모든 차량 대기 상태)
-    return { seq: 1, cars, bookings: [] };
-  }
+  loadSelectedCar() { return this._get(SELCAR_KEY, null); }
 };
+
+/* ── 2-2. 실시간 동기화 엔진 ─────────────────────────── */
+function fbUpdate(updates) {
+  const keys = Object.keys(updates || {});
+  if (!keys.length) return;
+  if (!fbRoot) { try { DataAdapter.saveLocalSnapshot(); } catch (e) {} return; }
+  try { fbRoot.update(updates); } catch (e) { console.warn('fb update failed', e); }
+}
+// 현재 배열 vs 마지막 서버 맵 → 바뀐 필드만 경로별 패치 (다른 사람이 고친 다른 필드는 건드리지 않는다)
+function diffNodes(curArr, srvMap, base) {
+  const updates = {};
+  const curMap = toMap(curArr);
+  Object.keys(curMap).forEach(id => {
+    const a = curMap[id], r = srvMap[id] || {};
+    Object.keys(a).forEach(k => {
+      const av = a[k];
+      if (av === undefined) return;
+      if (JSON.stringify(av) !== JSON.stringify(r[k])) updates[base + '/' + id + '/' + k] = av;
+    });
+    if (srvMap[id]) Object.keys(r).forEach(k => { if (!(k in a) || a[k] === undefined) updates[base + '/' + id + '/' + k] = null; });
+  });
+  Object.keys(srvMap).forEach(id => { if (!curMap[id]) updates[base + '/' + id] = null; });
+  return updates;
+}
+DataAdapter.saveBookings = function (b) { fbUpdate(diffNodes(b, serverMap.bookings || {}, 'bookings')); };
+DataAdapter.saveCars = function (c) { fbUpdate(diffNodes(c, serverMap.cars || {}, 'cars')); };
+DataAdapter.saveSeq = function (n) { fbUpdate({ 'meta/seq': n }); };
+DataAdapter.saveStopTimes = function (t) {
+  const u = {};
+  STOPS.forEach(s => {
+    const a = t[s.id] || [], r = (serverMap.stopTimes || {})[s.id] || [];
+    if (JSON.stringify(a) !== JSON.stringify(r)) u['stopTimes/' + s.id] = a;
+  });
+  fbUpdate(u);
+};
+
+function setRtStatus(mode) {
+  const pill = document.getElementById('rtPill'), txt = document.getElementById('rtTxt');
+  if (!pill || !txt) return;
+  pill.classList.toggle('on', mode === 'on');
+  pill.classList.toggle('wait', mode === 'wait');
+  if (mode === 'on') txt.textContent = '실시간 연결됨';
+  else if (mode === 'wait') txt.textContent = '재연결 중…';
+  else txt.textContent = '오프라인 · 이 기기만';
+}
+
+function initRealtime() {
+  if (typeof firebase === 'undefined' || !firebase.initializeApp) { setRtStatus('off'); return; }
+  try {
+    firebase.initializeApp(FB_CONFIG);
+    const db = firebase.database();
+    fbRoot = db.ref('carpool');
+    db.ref('.info/connected').on('value', s => setRtStatus(s.val() ? 'on' : 'wait'));
+    fbRoot.on('value', snap => {
+      const raw = snap.val();
+      if (!raw || !raw.cars || !Object.keys(raw.cars).length) {
+        // 첫 실행: 시드(1~10호차, 시간대 전체 열림, PIN 1230, 대기 0명)를 서버에 올린다
+        if (!raw) fbRoot.update({ cars: toMap(seedCars()), stopTimes: seedStopTimes(), meta: { seq: 1, adminPin: DEFAULT_PIN, createdAt: Date.now() } }).catch(() => {});
+        else fbRoot.child('cars').set(toMap(seedCars())).catch(() => {});
+        return;
+      }
+      applyRemote(raw);
+    }, err => { console.warn('realtime error', err); setRtStatus('wait'); });
+  } catch (e) { console.warn('firebase init failed', e); fbRoot = null; setRtStatus('off'); }
+}
+
+function applySnapshot(d) {
+  state.bookings = d.bookings;
+  state.cars = d.cars;
+  state.seq = d.seq;
+  state.stopTimes = d.stopTimes;
+  state.adminPin = d.adminPin;
+  state.notice = d.notice;
+  state.carNotes = d.carNotes || {};
+  state.bookingNotes = d.bookingNotes || {};
+  if (!state.carId || !d.cars.some(c => c.id === state.carId)) state.carId = d.cars[0] ? d.cars[0].id : null;
+}
+
+function applyRemote(raw) {
+  const prevRaw = serverMap.raw;
+  const first = !remoteStarted;
+  remoteStarted = true;
+  serverMap = { raw, bookings: raw.bookings || {}, cars: raw.cars || {}, stopTimes: raw.stopTimes || {}, meta: raw.meta || {}, notes: raw.notes || {} };
+  if (first || JSON.stringify(prevRaw) !== JSON.stringify(raw)) DataAdapter.saveCache(raw);
+  applySnapshot(normalizeRemote(raw));
+  if (state.driverCarNo) {
+    const dc = state.cars.find(c => carNoOf(c) === state.driverCarNo);
+    if (dc && state.carId !== dc.id) state.carId = dc.id;
+  }
+  if (!state.driverCarNo && state.carId == null && state.cars[0]) state.carId = state.cars[0].id;
+  // 내 번호표: localStorage 에 저장된 myId 로 원격 예약을 찾는다 (브라우저를 닫았다 열어도 자동 복구)
+  if (!state._bookPending && state.myId && !state.bookings.some(b => b.id === state.myId)) {
+    state.myId = null; DataAdapter.saveMyBookingId(null);
+  }
+  ensurePassengerSlot();
+  syncCarPositions();
+  render();
+  if (!first) {
+    detectAlerts(prevRaw, raw);
+    detectNoticeChange(prevRaw, raw);
+  }
+  detectArrival();
+}
+
+/* ── 2-3. 실시간 알림 (소리 + 진동 + 상단 배너 + 시스템 알림) ── */
+let soundOn = true;
+let audioCtx = null;
+function unlockAudio() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  } catch (e) {}
+}
+function playChime(kind) {
+  if (!soundOn) return;
+  try {
+    unlockAudio();
+    if (!audioCtx) return;
+    const t0 = audioCtx.currentTime;
+    const notes = kind === 'new' ? [784, 988, 1319] : kind === 'arrive' ? [659, 523] : [880, 1175];
+    notes.forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      const t = t0 + i * 0.17;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.3, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t + 0.5);
+    });
+  } catch (e) {}
+}
+function vibrate(p) { try { if (navigator.vibrate) navigator.vibrate(p || [180, 90, 180]); } catch (e) {} }
+let alertTimer = null;
+function showAlertBanner(text, ms = 6000) {
+  const el = document.getElementById('alertBar');
+  if (!el) return;
+  el.innerHTML = `<span>${esc(text)}</span><button class="ab-close" aria-label="알림 닫기">✕</button>`;
+  el.classList.add('show');
+  clearTimeout(alertTimer);
+  alertTimer = setTimeout(() => el.classList.remove('show'), ms);
+}
+function systemNotify(body) {
+  try {
+    if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+      new Notification('수원대 학생총회 카풀', { body, tag: 'suwon-carpool' });
+    }
+  } catch (e) {}
+}
+function alertUser(text, opts = {}) {
+  showAlertBanner(text);
+  playChime(opts.kind || 'new');
+  vibrate(opts.vibrate || [180, 90, 180]);
+  systemNotify(text.replace(/^[^\w가-힣]+/, '').trim());
+}
+const carNameOf = id => { const c = carById(id); return c ? c.name : '배차 차량'; };
+
+function detectAlerts(prevRaw, raw) {
+  const prevB = (prevRaw && prevRaw.bookings) || {};
+  const curB = raw.bookings || {};
+  if (state.mode === 'admin') {
+    // 관리자·기사 화면: 새 예약이 추가되면 즉시 알림
+    const fresh = Object.keys(curB).filter(id => !prevB[id] && curB[id] && (curB[id].status === 'waiting' || curB[id].status === 'assigned') && id !== state.myId);
+    if (fresh.length) {
+      const b = curB[fresh[0]];
+      const s = stopById(b.stopId);
+      const place = dirOf(b) === 'toHome' ? `${s ? s.name : ''} 귀가` : (s ? s.name : '');
+      const more = fresh.length > 1 ? ` 외 ${fresh.length - 1}건` : '';
+      alertUser(`🔔 [${place} ${b.timeSlot || ''}] 새 예약이 들어왔어요! ${b.no}번 · ${b.pax}명${b.name ? ' · ' + b.name : ''}${more}`, { kind: 'new' });
+    }
+  } else {
+    // 탑승자 화면: 내 예약이 배차 / 출발 / 도착했을 때만
+    const id = state.myId;
+    const pb = prevB[id], cb = curB[id];
+    if (id && cb) {
+      if ((!pb || pb.status !== 'assigned') && cb.status === 'assigned') alertUser(`🚗 배차 완료! ${cb.no}번 · ${carNameOf(cb.carId)}에 타세요`, { kind: 'chime' });
+      if ((!pb || pb.status !== 'riding') && cb.status === 'riding') alertUser(`🚐 ${cb.no}번 · 기사님이 출발했어요!`, { kind: 'chime' });
+      if ((!pb || pb.status !== 'done') && cb.status === 'done') alertUser(`🏁 ${cb.no}번 · 목적지에 도착했어요`, { kind: 'arrive' });
+      const prevNote = (((prevRaw || {}).notes || {}).car || {})[cb.carId];
+      const curNote = ((raw.notes || {}).car || {})[cb.carId];
+      const pn = prevNote && prevNote.text, cn = curNote && curNote.text;
+      if (cb.status !== 'done' && cn && cn !== pn) alertUser(`📝 ${cb.no}번 · 기사님 쪽지: ${cn}`, { kind: 'chime' });
+    }
+  }
+}
+
+let arrivalAlerted = {};
+function detectArrival() {
+  if (state.mode === 'admin') return;
+  const b = myBooking();
+  if (!b || !b.carId) return;
+  if (b.status !== 'assigned' && b.status !== 'waiting') return;
+  const c = carById(b.carId); if (!c || !hasGpsFix(c)) return;
+  const s = stopById(b.stopId); if (!s) return;
+  const dist = haversineKm(c.lat, c.lng, s.lat, s.lng);
+  if (dist <= 0.45 && !arrivalAlerted[b.id]) { arrivalAlerted[b.id] = true; alertUser(`📍 ${b.no}번 · ${c.label}가 ${s.name}에 거의 도착했어요`, { kind: 'arrive' }); }
+  else if (dist > 1.0) arrivalAlerted[b.id] = false;
+}
+
+function detectNoticeChange(prevRaw, raw) {
+  const pn = prevRaw && prevRaw.meta && prevRaw.meta.notice;
+  const cn = raw.meta && raw.meta.notice;
+  const pv = (pn && pn.text) || '', cv = (cn && cn.text) || '';
+  if (cv && cv !== pv) showAlertBanner(`📢 긴급 공지: ${cv}`, 8000);
+}
+
+/* 쪽지 · 공지 · PIN 저장 (모두 경로별 set) */
+function saveCarNote(carId, text) {
+  const t = String(text || '').trim().slice(0, 70);
+  fbUpdate(t ? { ['notes/car/' + carId]: { text: t, updatedAt: Date.now() } } : { ['notes/car/' + carId]: null });
+  const next = Object.assign({}, state.carNotes);
+  if (t) next[carId] = { text: t, updatedAt: Date.now() }; else delete next[carId];
+  state.carNotes = next;
+  render();
+  toast(t ? '1줄 쪽지를 저장했어요 · 탑승자 번호표에 바로 보여요' : '차량 쪽지를 지웠어요');
+}
+function saveBookingNote(bookingId, text) {
+  const t = String(text || '').trim().slice(0, 70);
+  fbUpdate(t ? { ['notes/booking/' + bookingId]: { text: t, updatedAt: Date.now() } } : { ['notes/booking/' + bookingId]: null });
+  const next = Object.assign({}, state.bookingNotes);
+  if (t) next[bookingId] = { text: t, updatedAt: Date.now() }; else delete next[bookingId];
+  state.bookingNotes = next;
+  render();
+  toast(t ? '기사님께 쪽지를 전달했어요' : '내 쪽지를 지웠어요');
+}
+function saveNotice(text) {
+  const t = String(text || '').trim().slice(0, 120);
+  fbUpdate({ 'meta/notice': t ? { text: t, updatedAt: Date.now() } : null });
+  state.notice = t ? { text: t, updatedAt: Date.now() } : null;
+  render();
+  toast(t ? '긴급 공지를 올렸어요 · 모든 화면 상단에 표시돼요' : '긴급 공지를 내렸어요');
+}
+function saveAdminPin(pin) {
+  fbUpdate({ 'meta/adminPin': pin });
+  state.adminPin = pin;
+  try { sessionStorage.setItem(AUTH_KEY, '1'); } catch (e) {}
+}
+
 function sampleBookings() {
   const now = Date.now();
   const mk = (id, no, stopId, pax, name, phone4, minAgo, timeSlot, dir) => ({
@@ -550,17 +886,24 @@ function sampleBookings() {
   ];
 }
 
-
 /* ── 3. 상태 ─────────────────────────────────────── */
 const app = $('#app'), sheet = $('#sheet'), modalRoot = $('#modalRoot'), toastEl = $('#toast');
 
 const state = {
-  mode: 'admin',        // 첫 진입은 관리자(운영진) 화면
+  mode: 'passenger',    // 일반 URL 첫 진입은 탑승자 화면 (관리자는 PIN 인증 / 기사님은 ?car=N 링크)
   bookings: [],
   cars: [],             // 차량 배열 (10대 이상)
   carId: null,          // 관리자 화면에서 현재 조작 중인 차량
   seq: 1,
   myId: null,
+  adminPin: DEFAULT_PIN,// 관리자 4자리 PIN (기본 1230, Firebase meta/adminPin 으로 동기화)
+  notice: null,         // 긴급 공지 { text, updatedAt }
+  carNotes: {},         // 차량별 기사 1줄 쪽지 { carId: { text, updatedAt } }
+  bookingNotes: {},     // 예약별 탑승자 1줄 쪽지 { bookingId: { text, updatedAt } }
+  driverCarNo: null,    // ?car=1~10 기사님 전용 링크
+  sheet: 'default',     // default | expanded | collapsed
+  _bookPending: false,  // 번호표 발급 중복 클릭 방지
+  _lastWrap: null,
   // UI 상태
   pStop: 'suwon',       // 탑승자: 선택한 거점
   pDir: 'toCampus',     // 탑승자: 학교행(toCampus) / 귀가행(toHome)
@@ -940,10 +1283,15 @@ function render() {
   const prevKey = state._key;
   const sc = sheet.querySelector('.sheet-scroll');
   const prevScroll = sc ? sc.scrollTop : 0;
+  // 쪽지 입력 중에 실시간 갱신으로 다시 그려져도 타이핑이 날아가지 않게 값·포커스 보존
+  const ae = document.activeElement;
+  const keep = (ae && (ae.id === 'carNoteInput' || ae.id === 'bookingNoteInput')) ? { id: ae.id, val: ae.value } : null;
   state._key = key;
-  sheet.innerHTML = state.mode === 'admin' ? adminSheet() : passengerSheet();
+  sheet.innerHTML = gripHtml() + `<div class="sheet-content">${state.mode === 'admin' ? adminSheet() : passengerSheet()}</div>`;
   if (key === prevKey) { const sc2 = sheet.querySelector('.sheet-scroll'); if (sc2) sc2.scrollTop = prevScroll; }
+  if (keep) { const el = document.getElementById(keep.id); if (el) { el.value = keep.val; try { el.focus({ preventScroll: true }); const n = el.value.length; el.setSelectionRange(n, n); } catch (e) {} } }
   syncVars();
+  updateChrome();
   // 탭 활성 표시
   $('#tabAdmin').classList.toggle('on', state.mode === 'admin');
   $('#tabPassenger').classList.toggle('on', state.mode === 'passenger');
@@ -954,6 +1302,98 @@ function render() {
   $('#locBtn .lbl').textContent = state.mode === 'admin' ? '내 차' : '내 위치';
   renderPins();
 }
+
+/* ── 6-1. 바텀시트 손잡이 · 접힘/기본/확장 ─────────── */
+function sheetMiniText() {
+  if (state.mode === 'admin') {
+    const c = state.car; if (!c) return '관리자 화면';
+    const place = c.currentStop ? stopById(c.currentStop).name : '대운동장';
+    return `${c.label} · ${carStatusText(c)}${c.status !== 'idle' ? ' · ' + place : ''} · ${carLoadPax(c)}/${c.seats}석`;
+  }
+  const b = myBooking();
+  if (b) {
+    const st = b.status === 'assigned' ? '지금 타세요' : b.status === 'riding' ? '운행 중' : b.status === 'done' ? '운행 완료' : '배차 대기 중';
+    return `${b.no}번 번호표 · ${st} · ${stopById(b.stopId).name}`;
+  }
+  return `예약하기 · ${stopById(state.pStop).name} ${state.pDir === 'toHome' ? '귀가' : '학교행'}`;
+}
+function gripHtml() {
+  return `<div id="sheetGrip" aria-label="패널 높이 조절 · 드래그하거나 탭">
+      <span class="grip-pill"></span>
+      <div class="sheet-mini">${esc(sheetMiniText())}</div>
+      <button id="sheetToggle" data-act="sheet-toggle" aria-label="패널 접기·펼치기">${ICON.chevDown}</button>
+    </div>`;
+}
+function updateChrome() {
+  const nb = document.getElementById('noticeBar'), nt = document.getElementById('noticeText');
+  const txt = state.notice && state.notice.text ? state.notice.text : '';
+  if (nb && nt) { nb.hidden = !txt; nt.textContent = txt; nb.title = txt; }
+  const bt = document.querySelector('.brand-t');
+  if (bt) bt.textContent = state.driverCarNo ? `기사님 · ${state.driverCarNo}호차` : '수원대 학생총회 카풀';
+  const bb = document.getElementById('bellBtn');
+  if (bb) {
+    bb.textContent = soundOn ? '🔔' : '🔕';
+    bb.classList.toggle('off', !soundOn);
+    bb.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    bb.title = soundOn ? '알림음 ON' : '알림음 OFF';
+  }
+}
+
+const SHEET_COLLAPSED_H = 70;
+function sheetExpandedH() { return Math.round(window.innerHeight * 0.88); }
+function setSheetState(s) {
+  state.sheet = s;
+  sheet.classList.remove('collapsed', 'expanded', 'dragging');
+  sheet.style.height = ''; sheet.style.maxHeight = '';
+  if (s === 'collapsed') sheet.classList.add('collapsed');
+  if (s === 'expanded') sheet.classList.add('expanded');
+  syncVars();
+}
+function cycleSheet() { setSheetState(state.sheet === 'default' ? 'expanded' : (state.sheet === 'expanded' ? 'collapsed' : 'default')); }
+function toggleSheet() { setSheetState(state.sheet === 'collapsed' ? 'default' : 'collapsed'); }
+(function bindSheetDrag() {
+  let drag = null;
+  sheet.addEventListener('pointerdown', e => {
+    const grip = e.target.closest('#sheetGrip');
+    if (!grip || e.target.closest('#sheetToggle')) return;
+    drag = { startY: e.clientY, startH: sheet.getBoundingClientRect().height, moved: false, t0: performance.now(), pointerId: e.pointerId };
+    try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  sheet.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.pointerId) return;
+    const dy = e.clientY - drag.startY;
+    if (!drag.moved && Math.abs(dy) < 7) return;
+    drag.moved = true;
+    sheet.classList.add('dragging');
+    sheet.classList.remove('collapsed', 'expanded');
+    sheet.style.maxHeight = 'none';
+    sheet.style.height = clamp(drag.startH - dy, SHEET_COLLAPSED_H - 8, sheetExpandedH() + 16) + 'px';
+    syncVars();
+  });
+  const end = e => {
+    if (!drag) return;
+    const d = drag; drag = null;
+    sheet.classList.remove('dragging');
+    if (!d.moved) { toggleSheet(); return; }
+    const h = sheet.getBoundingClientRect().height;
+    sheet.style.height = ''; sheet.style.maxHeight = ''; sheet.classList.remove('collapsed', 'expanded');
+    const defH = sheet.offsetHeight;
+    const expH = sheetExpandedH(), colH = SHEET_COLLAPSED_H;
+    const dt = Math.max(1, performance.now() - d.t0);
+    const vel = (e.clientY - d.startY) / dt; // px/ms (아래로 +)
+    let target;
+    if (vel > 0.55) target = 'collapsed';
+    else if (vel < -0.55) target = 'expanded';
+    else {
+      const dists = { collapsed: Math.abs(h - colH), default: Math.abs(h - defH), expanded: Math.abs(h - expH) };
+      target = Object.keys(dists).sort((a, b) => dists[a] - dists[b])[0];
+      if (h < colH + 26) target = 'collapsed';
+    }
+    setSheetState(target);
+  };
+  sheet.addEventListener('pointerup', end);
+  sheet.addEventListener('pointercancel', end);
+})();
 
 /* 탑승자 화면 */
 function passengerSheet() {
@@ -1041,6 +1481,18 @@ function passengerStatus(b) {
     : b.status === 'riding'
       ? `<div class="riding-note">운행 중에는 취소할 수 없어요</div>`
       : `<button class="btn btn-ghost full" data-act="p-cancel">예약 취소</button>`;
+  const carNote = car && state.carNotes[car.id] ? state.carNotes[car.id].text : '';
+  const myNote = state.bookingNotes[b.id] ? state.bookingNotes[b.id].text : '';
+  const notesBlock = `
+      ${carNote ? `<div class="notebox carnote-view"><div class="nb-t">📝 ${esc(car.name)} 기사님 쪽지</div><div class="nb-v">${esc(carNote)}</div></div>` : ''}
+      ${b.status !== 'done' ? `<div class="notebox">
+        <div class="nb-t">📝 기사님께 1줄 쪽지</div>
+        <div class="carnote-row">
+          <input id="bookingNoteInput" maxlength="70" placeholder="예: 강남역 11번 출구 앞 · 짐 2개" value="${esc(myNote)}" autocomplete="off">
+          <button class="mini-btn" data-act="p-note-save">저장</button>
+        </div>
+        ${myNote ? `<div class="nb-cur">전달됨: ${esc(myNote)}</div>` : ''}
+      </div>` : ''}`;
   return `<div class="sheet-scroll">
       <div class="status-top">
         <div class="no-badge big"><span class="n">${b.no}</span><span class="t">번호표</span></div>
@@ -1054,6 +1506,7 @@ function passengerStatus(b) {
         <div class="irow"><span class="il">차</span><div class="iv"><b>${esc(carLine)}</b>${carSub ? `<span>${esc(carSub)}</span>` : ''}</div></div>
         ${who}
       </div>
+      ${notesBlock}
       <div class="btn-row" style="margin-top:16px">${action}</div>
     </div>`;
 }
@@ -1079,6 +1532,13 @@ function carStrip() {
     </button>`;
   }).join('');
   return `<div class="carstrip" aria-label="차량 선택">${chips}<button class="carchip add" data-act="a-caradd" aria-label="차량 추가">+</button></div>`;
+}
+// ?car=N 기사님 링크면 차량 선택 줄 대신 "기사님 화면 · N호차" 배너를 최상단에 고정한다
+function driverBanner() {
+  if (!state.driverCarNo) return carStrip();
+  const c = state.car;
+  if (!c) return '';
+  return `<div class="driver-banner"><b>🚗 기사님 화면 · ${esc(c.label)}</b><span>${esc(c.name)} · ${c.seats}석</span></div>`;
 }
 function gpsAgo(t) {
   if (!t) return '';
@@ -1106,6 +1566,7 @@ function carCard() {
     : c.status === 'driving'
       ? (isHome ? `운행 중 · ${stopById(c.currentStop).name}로 이동` : '운행 중 · 대운동장으로 이동')
       : '대기 중 · 대운동장';
+  const note = state.carNotes[c.id] ? state.carNotes[c.id].text : '';
   return `<div class="carcard">
       <div class="carcard-top">
         <div class="carcard-name">${esc(c.name)}</div>
@@ -1115,6 +1576,13 @@ function carCard() {
       <div class="carcard-gps ${on ? 'on' : ''}">
         <span class="gps-lbl">📍 GPS 공유 <b>${on ? 'ON' : 'OFF'}</b><span class="gps-ago" id="gpsStatus">${esc(gpsShort(c))}</span></span>
         <button class="switch ${on ? 'on' : ''}" data-act="a-gps" role="switch" aria-checked="${on}" aria-label="${esc(c.label)} GPS 위치 공유 켜기/끄기"><span class="knob"></span></button>
+      </div>
+      <div class="carnote">
+        <div class="carnote-lbl">📝 1줄 쪽지 <span>· 탑승자 번호표에 바로 표시돼요</span></div>
+        <div class="carnote-row">
+          <input id="carNoteInput" maxlength="70" placeholder="예: 강남역 11번 출구 앞 검은색 쏘나타" value="${esc(note)}" autocomplete="off">
+          <button class="mini-btn" data-act="a-carnote-save">저장</button>
+        </div>
       </div>
     </div>`;
 }
@@ -1171,6 +1639,8 @@ function toggleGps() {
 }
 function selectCar(id, opts = {}) {
   const c = carById(id); if (!c) return;
+  // 기사님 링크(?car=N)로 접속한 경우 자기 호차에 고정된다
+  if (state.driverCarNo && carNoOf(c) !== state.driverCarNo) return;
   state.carId = id; state.deselected = new Set(); state.walkin = 0;
   DataAdapter.saveSelectedCar(id);
   render();
@@ -1210,8 +1680,12 @@ function adminBoarding() {
   const emptyMsg = isHome
     ? '이 시간대에 대운동장으로 귀가하는 대기 번호가 없어요.<br>번호 없이 탄 사람만 계산해 출발할 수 있어요.'
     : '이 거점에는 대기 중인 번호가 없어요.<br>번호 없이 탄 사람만 계산해 출발할 수 있어요.';
+  const noteLines = list.map(b => {
+    const n = state.bookingNotes[b.id] && state.bookingNotes[b.id].text;
+    return n ? `<div class="chip-note"><b>${b.no}번${b.name ? ' · ' + esc(b.name) : ''}</b>${esc(n)}</div>` : '';
+  }).filter(Boolean).join('');
   return `<div class="sheet-scroll">
-      ${carStrip()}
+      ${driverBanner()}
       ${carCard()}
       ${etaBox('pickup', car.id, stop.id)}
       <div class="flow">
@@ -1230,7 +1704,7 @@ function adminBoarding() {
         ${list.length && !allSel ? `<button class="link-btn" data-act="a-selectall">전체 선택</button>` : ''}
       </div>
       ${list.length
-        ? `<div class="chips">${chips}</div><p class="hint">안 온 번호만 눌러 주세요. 다음 사람이 자리를 채워요.</p>`
+        ? `<div class="chips">${chips}</div><p class="hint">안 온 번호만 눌러 주세요. 다음 사람이 자리를 채워요.</p>${noteLines ? `<div class="chip-notes"><div class="carnote-lbl">📝 탑승자 쪽지</div>${noteLines}</div>` : ''}`
         : `<div class="chips-empty">${emptyMsg}</div>`}
       <div class="walkin-row">
         <span class="wl-label">번호 없이 탄 사람</span>
@@ -1258,7 +1732,7 @@ function adminDriving() {
   const place = isHome ? (stop ? stop.name : '거점') : '대운동장';
   const fromTxt = isHome ? '수원대학교 대운동장 출발' : (car.tripFrom && stopById(car.tripFrom) ? stopById(car.tripFrom).name + ' 출발' : '출발');
   return `<div class="sheet-scroll">
-      ${carStrip()}
+      ${driverBanner()}
       ${carCard()}
       ${etaBox('drop', car.id, car.currentStop)}
       <div class="drive-card">
@@ -1276,7 +1750,7 @@ function adminIdle() {
   const top = STOPS.map(s => ({ s, st: stopStats(s.id) })).filter(x => x.st.pax > 0).sort((a, b) => b.st.pax - a.st.pax).slice(0, 3);
   const topLine = top.length ? '대기 많은 곳: ' + top.map(x => `${x.s.name} ${x.st.pax}명`).join(' · ') : '지금은 대기 중인 번호가 없어요';
   return `<div class="sheet-scroll">
-      ${carStrip()}
+      ${driverBanner()}
       ${carCard()}
       <div class="idle-box">
         <div class="idle-t">어느 거점·방향에 배차할까요?</div>
@@ -1443,27 +1917,59 @@ function endRun() {
   toast(`${car.label} 운행을 종료했어요 · 대기 예약은 그대로 남아 있어요`);
 }
 
-function createBooking(name, phone4) {
+async function createBooking(name, phone4) {
+  if (state._bookPending) return;
+  // 중복 예약 방지: 이미 대기·배차된 내 번호표가 있으면 더 만들지 않는다
+  if (myBooking()) { closeModal(); render(); toast('이미 예약된 번호표가 있습니다'); return; }
   const stopId = state.pStop;
   const dir = state.pDir;
   const slot = state.timeSlot;
   if (!slot || !isSlotOpen(stopId, slot) || !slotsForDir(dir).includes(slot)) { closeModal(); render(); toast('운영 중인 시간대를 골라 주세요'); return; }
   const car = state.cars.find(c => c.status === 'boarding' && c.currentStop === stopId && dirOf(c) === dir && carAssignedPax(c, stopId) + state.pax <= c.seats) || null;
-  const no = state.seq; state.seq = no + 1;
   const assigned = !!car;
-  const b = {
-    id: 'b-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
-    no, stopId, dir, timeSlot: slot, pax: state.pax, name: name || null, phone4: phone4 || null,
-    status: assigned ? 'assigned' : 'waiting', carId: assigned ? car.id : null, createdAt: Date.now()
-  };
-  state.bookings.push(b);
-  state.myId = b.id; state.pax = 1;
-  saveBookings(); saveSeq(); DataAdapter.saveMyBookingId(b.id);
-  closeModal();
-  render();
-  focusStop(stopId);
-  toast(`${no}번 번호표를 받았어요`);
-  if (assigned) setTimeout(() => toast(`${no}번 · 지금 ${dir === 'toHome' ? '대운동장' : stopById(stopId).name}에 있는 ${car.name}로 오세요`, 2600), 1200);
+  const id = fbRoot ? fbRoot.child('bookings').push().key : ('b-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6));
+  state._bookPending = true;
+  const btn = modalRoot.querySelector('[data-mact="bk-submit"]');
+  if (btn) { btn.disabled = true; btn.textContent = '번호표 발급 중…'; }
+  try {
+    let no;
+    if (fbRoot) {
+      // 번호표는 transaction 으로 뽑아 여러 기기에서 동시에 예약해도 번호가 겹치지 않는다
+      const res = await Promise.race([
+        fbRoot.child('meta/seq').transaction(cur => (typeof cur === 'number' ? cur : 1) + 1),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('seq-timeout')), 9000))
+      ]);
+      no = Number(res.snapshot.val()) - 1;
+    } else {
+      no = state.seq; state.seq = no + 1;
+    }
+    const b = {
+      id, no, stopId, dir, timeSlot: slot, pax: state.pax, name: name || null, phone4: phone4 || null,
+      status: assigned ? 'assigned' : 'waiting', carId: assigned ? car.id : null, createdAt: Date.now()
+    };
+    state.myId = id; DataAdapter.saveMyBookingId(id);
+    if (fbRoot) {
+      await fbRoot.child('bookings/' + id).set(b);
+      if (!state.bookings.some(x => x.id === id)) state.bookings.push(b); // 서버 에코 전에도 내 화면엔 바로 번호표
+    } else {
+      state.bookings.push(b); DataAdapter.saveBookings(state.bookings); DataAdapter.saveSeq(state.seq);
+    }
+    state.pax = 1;
+    state._bookPending = false;
+    closeModal();
+    if (state.sheet === 'collapsed') setSheetState('default');
+    render();
+    focusStop(stopId);
+    toast(`${no}번 번호표를 받았어요`);
+    if (assigned) setTimeout(() => toast(`${no}번 · 지금 ${dir === 'toHome' ? '대운동장' : stopById(stopId).name}에 있는 ${car.name}로 오세요`, 2600), 1200);
+  } catch (e) {
+    state._bookPending = false;
+    state.myId = null; DataAdapter.saveMyBookingId(null);
+    if (btn) { btn.disabled = false; btn.textContent = '번호 받기'; }
+    const err = $('#bkErr');
+    if (err) { err.hidden = false; err.textContent = '번호표를 발급하지 못했어요. 연결을 확인하고 다시 눌러 주세요.'; }
+    console.warn('createBooking failed', e);
+  }
 }
 
 function cancelMyBooking() {
@@ -1580,18 +2086,100 @@ function openStopTimesModal() {
 function fillSample() {
   state.bookings = sampleBookings();
   state.seq = 10;
-  saveBookings(); saveSeq();
+  if (fbRoot) {
+    const u = { 'meta/seq': 10 };
+    state.bookings.forEach(b => { u['bookings/' + b.id] = b; });
+    Object.keys(serverMap.bookings || {}).forEach(id => { if (!state.bookings.some(b => b.id === id)) u['bookings/' + id] = null; });
+    fbUpdate(u);
+  } else { DataAdapter.saveBookings(state.bookings); DataAdapter.saveSeq(state.seq); }
   closeModal(); render(); fitAll();
   toast('샘플 대기 예약 9건을 채웠어요');
 }
+
+/* ── 7-1. 관리자 PIN 인증 ─────────────────────────── */
+function isAdminAuthed() {
+  try { if (sessionStorage.getItem(AUTH_KEY) === '1') return true; } catch (e) {}
+  return !!state.driverCarNo;
+}
+let pinBuf = '', pinCb = null;
+function updatePinDots() {
+  document.querySelectorAll('#pinDots i').forEach((d, i) => d.classList.toggle('on', i < pinBuf.length));
+}
+function openPinModal(onOk, title) {
+  pinBuf = ''; pinCb = onOk || null;
+  openModal(`<div class="modal-back center" data-mact="backdrop"><div class="modal-card pin-card" role="dialog" aria-modal="true">
+      <div class="mc-head"><h3>${esc(title || '관리자 인증')}</h3><button class="x" data-mact="close" aria-label="닫기">${ICON.x}</button></div>
+      <p class="mc-sub" style="margin-top:0">운영진·기사님만 사용해요. 4자리 PIN을 입력하세요.</p>
+      <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+      <div class="pin-err" id="pinErr" hidden>PIN이 맞지 않아요. 다시 입력하세요.</div>
+      <div class="pin-pad">
+        ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button class="pin-key" data-mact="pin-key" data-k="${n}">${n}</button>`).join('')}
+        <button class="pin-key wide" data-mact="pin-key" data-k="del">지우기</button>
+        <button class="pin-key" data-mact="pin-key" data-k="0">0</button>
+        <button class="pin-key wide" data-mact="pin-key" data-k="ok">확인</button>
+      </div>
+    </div></div>`);
+  updatePinDots();
+}
+function pinPress(k) {
+  if (k === 'del') pinBuf = pinBuf.slice(0, -1);
+  else if (k === 'ok') { pinSubmit(); return; }
+  else if (pinBuf.length < 4) pinBuf += k;
+  updatePinDots();
+  const err = document.getElementById('pinErr'); if (err) err.hidden = true;
+  if (pinBuf.length === 4) setTimeout(pinSubmit, 120);
+}
+function pinSubmit() {
+  if (pinBuf.length < 4) return;
+  if (pinBuf === String(state.adminPin || DEFAULT_PIN)) {
+    try { sessionStorage.setItem(AUTH_KEY, '1'); } catch (e) {}
+    const cb = pinCb; pinCb = null; pinBuf = '';
+    closeModal();
+    if (cb) cb();
+  } else {
+    pinBuf = '';
+    const err = document.getElementById('pinErr'); if (err) err.hidden = false;
+    updatePinDots();
+    vibrate([120, 60, 120]);
+  }
+}
+function openPinChangeModal() {
+  openModal(`<div class="modal-back" data-mact="backdrop"><div class="modal-card" role="dialog" aria-modal="true">
+      <div class="mc-head"><h3>관리자 PIN 변경</h3><button class="x" data-mact="close" aria-label="닫기">${ICON.x}</button></div>
+      <p class="mc-sub">4자리 숫자로 바꿔요. 모든 기기에 바로 반영돼요. (기본 1230)</p>
+      <label class="field"><span>새 PIN (숫자 4자리)</span><input id="newPin" inputmode="numeric" maxlength="4" placeholder="예: 1230" autocomplete="off"></label>
+      <div class="bk-err" id="pinChangeErr" hidden></div>
+      <div class="btn-row"><button class="btn btn-ghost" data-mact="close">취소</button><button class="btn btn-primary grow" data-mact="pin-save">PIN 저장</button></div>
+    </div></div>`);
+}
+/* ── 7-2. 긴급 공지 1줄 ──────────────────────────── */
+function openNoticeModal() {
+  const cur = state.notice && state.notice.text ? state.notice.text : '';
+  openModal(`<div class="modal-back" data-mact="backdrop"><div class="modal-card" role="dialog" aria-modal="true">
+      <div class="mc-head"><h3>긴급 공지 1줄</h3><button class="x" data-mact="close" aria-label="닫기">${ICON.x}</button></div>
+      <p class="mc-sub">모든 탑승자·기사 화면 상단에 빨간 배너로 바로 떠요. 비워 두면 내려가요.</p>
+      <label class="field"><span>공지 내용 (한 줄)</span><input id="noticeInput" maxlength="120" placeholder="예: 15시 강남행 차량 20분 지연 · 대운동장 집결" value="${esc(cur)}" autocomplete="off"></label>
+      <div class="btn-row">
+        <button class="btn btn-ghost" data-mact="notice-clear">공지 내리기</button>
+        <button class="btn btn-primary grow" data-mact="notice-save">공지 올리기</button>
+      </div>
+    </div></div>`);
+}
+
 function openMenu() {
+  const authed = isAdminAuthed();
+  const adminRows = authed ? `
+      <button class="menu-row" data-mact="m-carlist">🚗 차량 관리<span>${state.cars.length}대 · 추가 · 수정 · 삭제</span></button>
+      <button class="menu-row" data-mact="m-stoptimes">🕒 거점 탑승 시간 설정<span>학교행 · 귀가행 시간대 ON/OFF</span></button>
+      <button class="menu-row" data-mact="m-notice">📢 긴급 공지 1줄<span>${state.notice && state.notice.text ? '지금 공지 중 · 눌러서 수정' : '모든 화면 상단에 표시'}</span></button>
+      <button class="menu-row" data-mact="m-pin">🔑 관리자 PIN 변경<span>지금 ${esc(state.adminPin)} · 4자리</span></button>
+      <button class="menu-row" data-mact="m-sample">샘플 예약 채우기<span>테스트용 대기 번호 9건</span></button>
+      <button class="menu-row danger" data-mact="m-reset">전체 초기화 (대기 0명)<span>예약·차량·시간 설정을 처음으로</span></button>` : `
+      <button class="menu-row" data-mact="m-auth">🔒 관리자 인증<span>4자리 PIN 입력</span></button>`;
   openModal(`<div class="modal-back" data-mact="backdrop"><div class="modal-card" role="dialog" aria-modal="true">
       <div class="mc-head"><h3>메뉴</h3><button class="x" data-mact="close" aria-label="닫기">${ICON.x}</button></div>
-      <button class="menu-row" data-mact="m-carlist">차량 관리<span>${state.cars.length}대 · 추가 · 수정 · 삭제</span></button>
-      <button class="menu-row" data-mact="m-stoptimes">거점 탑승 시간 설정<span>학교행 · 귀가행 시간대 ON/OFF</span></button>
-      <button class="menu-row" data-mact="m-info">검수 안내<span>관리자 · 탑승자 화면 사용법</span></button>
-      <button class="menu-row" data-mact="m-sample">샘플 예약 채우기<span>테스트용 대기 번호 9건</span></button>
-      <button class="menu-row danger" data-mact="m-reset">전체 초기화 (대기 0명)<span>예약·차량·시간 설정을 처음으로</span></button>
+      ${adminRows}
+      <button class="menu-row" data-mact="m-info">📖 검수 안내<span>관리자 · 기사 · 탑승자 화면 사용법</span></button>
       <div class="btn-row"><button class="btn btn-ghost full" data-mact="close">닫기</button></div>
     </div></div>`);
 }
@@ -1645,24 +2233,33 @@ function openInfo() {
   openModal(`<div class="modal-back" data-mact="backdrop"><div class="modal-card" role="dialog" aria-modal="true">
       <div class="mc-head"><h3>검수 안내</h3><button class="x" data-mact="close" aria-label="닫기">${ICON.x}</button></div>
       <ul class="info-list">
-        <li><b>관리자 화면(기본)</b> — 차량 칩을 골라 <b>거점 · 방향 고르고 배차하기</b>로 차를 보내면 <b>거점까지 남은 시간(ETA)</b>이 표시되고, <b>번호 칩</b>을 눌러 안 온 번호를 빼고 <b>N명 태우고 출발</b> → <b>도착 · 하차 완료</b> 순서로 운영해요.</li>
-        <li><b>방향</b> — 🏫 학교행은 14시~31일 00시(거점 → 대운동장), 🏠 귀가행은 31일 01~06시(대운동장 → 거점)예요. 거점마다 열어둔 시간대만 탑승자가 고를 수 있어요.</li>
-        <li><b>탑승자 화면</b> — 상단의 <b>탑승자</b> 버튼으로 전환해 방향·거점·시간을 고르고 <b>예약하고 번호 받기</b> → 번호표 발급. 배차되면 <b>지금 타세요</b>와 남은 시간이 표시돼요.</li>
-        <li>초기에는 예약·대기 <b>0명</b>이에요. 메뉴 → <b>샘플 예약 채우기</b>로 테스트용 번호를 넣거나, <b>전체 초기화</b>로 처음(0명) 상태로 되돌릴 수 있어요.</li>
-        <li><b>다중 차량</b> — 차량 칩에서 1호차~10호차를 골라 차량마다 따로 배차·운행하고, 메뉴 → <b>차량 관리</b>에서 차량을 추가·수정·삭제할 수 있어요(좌석 1~12석).</li>
-        <li>지도는 Leaflet + CARTO Voyager 실지도이고, 데이터는 이 기기의 저장소에 유지돼요.</li>
+        <li><b>실시간 연결</b> — 모든 기기가 같은 Firebase Realtime Database 를 구독해 예약·배차·GPS·시간대·쪽지·공지·PIN 이 즉시 동기화돼요. 상단 점이 🟢 실시간 연결됨 / 🟡 재연결 중 상태를 보여줘요.</li>
+        <li><b>관리자 화면</b> — 관리자 탭을 누르면 4자리 PIN(기본 1230)을 물어요. 차량 칩을 골라 <b>거점 · 방향 고르고 배차하기</b> → <b>번호 칩</b>으로 안 온 번호를 빼고 <b>N명 태우고 출발</b> → <b>도착 · 하차 완료</b> 순서로 운영해요.</li>
+        <li><b>기사님 전용 링크</b> — 주소 뒤에 <b>?car=1 ~ ?car=10</b> 을 붙이면 그 호차의 기사님 화면이 최상단에 바로 열려요. (예: .../suwon-carpool/?car=3 = 3호차)</li>
+        <li><b>새 예약 알림</b> — 관리자·기사 화면에 새 예약이 들어오면 알림음 + 진동 + 상단 배너 + (허용 시) 시스템 알림이 울려요. 오른쪽 위 🔔 버튼으로 알림음 ON/OFF.</li>
+        <li><b>탑승자 화면</b> — 방향·거점·시간을 고르고 <b>예약하고 번호 받기</b> → 번호표 발급. 배차·출발·도착 임박 때도 알림이 와요. 번호표는 이 브라우저에 기억돼 다시 열어도 자동 복구되고, 활성 번호표가 있으면 중복 예약은 막혀요.</li>
+        <li><b>1줄 쪽지</b> — 차량 카드(기사)와 내 번호표(탑승자)에 서로 1줄 쪽지를 적을 수 있어요. 기사 쪽지는 탑승자 번호표에, 탑승자 쪽지는 기사 배차 화면에 바로 보여요.</li>
+        <li><b>긴급 공지</b> — 메뉴 → 긴급 공지 1줄 로 올리면 모든 화면 상단에 빨간 배너로 실시간 표시돼요.</li>
+        <li><b>바텀시트</b> — 손잡이(—)를 아래로 드래그하거나 탭하면 접혀서 지도가 넓게 보여요. 오른쪽 버튼으로 접힘 ↔ 기본 ↔ 확장.</li>
+        <li><b>다중 차량</b> — 1호차~10호차를 따로 배차·운행하고, 메뉴 → 차량 관리에서 추가·수정·삭제할 수 있어요(좌석 1~12석).</li>
+        <li>초기에는 예약·대기 <b>0명</b>이에요. 메뉴 → <b>샘플 예약 채우기</b> / <b>전체 초기화</b>로 되돌릴 수 있어요.</li>
       </ul>
       <div class="btn-row"><button class="btn btn-ghost full" data-mact="close">확인</button></div>
     </div></div>`);
 }
 function resetSeed() {
-  const d = DataAdapter.resetToSeed();
-  state.bookings = d.bookings; state.cars = d.cars; state.carId = d.cars[0].id; state.seq = d.seq; state.myId = null;
-  state.stopTimes = d.stopTimes;
+  const cars = seedCars();
+  const stopTimes = seedStopTimes();
+  if (fbRoot) fbUpdate({ bookings: null, notes: null, cars: toMap(cars), stopTimes, 'meta/seq': 1, 'meta/notice': null });
+  state.bookings = []; state.cars = cars; state.carId = cars[0].id; state.seq = 1; state.myId = null;
+  state.stopTimes = stopTimes; state.notice = null; state.carNotes = {}; state.bookingNotes = {};
   state.pStop = 'suwon'; state.pDir = 'toCampus'; state.timeSlot = '14시'; state.pax = 1;
   state.pickDir = 'toCampus'; state.stModalStop = 'suwon';
   state.deselected = new Set(); state.walkin = 0; state.me = null; state.distOpen = false;
+  state._bookPending = false; arrivalAlerted = {};
   carPosMap = {}; syncCarPositions();
+  DataAdapter.saveMyBookingId(null);
+  if (!fbRoot) DataAdapter.saveLocalSnapshot();
   ensurePassengerSlot();
   closeModal();
   render();
@@ -1676,6 +2273,7 @@ function switchMode(mode) {
   if (mode === 'passenger') ensurePassengerSlot();
   state.mode = mode;
   try { sessionStorage.setItem(MODE_KEY, mode); } catch (e) {}
+  if (state.sheet === 'collapsed') setSheetState('default');
   render();
   if (mode === 'admin') {
     const st = state.car.status;
@@ -1742,8 +2340,23 @@ sheet.addEventListener('click', e => {
     case 'a-carchip': selectCar(el.dataset.id); break;
     case 'a-caradd': openCarModal(null); break;
     case 'a-gps': toggleGps(); break;
+    case 'sheet-toggle': cycleSheet(); break;
+    case 'a-carnote-save': { const inp = document.getElementById('carNoteInput'); if (state.car) saveCarNote(state.car.id, inp ? inp.value : ''); break; }
+    case 'p-note-save': { const b = myBooking(); const inp = document.getElementById('bookingNoteInput'); if (b) saveBookingNote(b.id, inp ? inp.value : ''); break; }
   }
 });
+// 1줄 쪽지: 입력창에서 손을 떼거나 Enter 를 누르면 저장 (change)
+sheet.addEventListener('change', e => {
+  if (!e.target || !e.target.id) return;
+  if (e.target.id === 'carNoteInput' && state.car) saveCarNote(state.car.id, e.target.value);
+  if (e.target.id === 'bookingNoteInput') { const b = myBooking(); if (b) saveBookingNote(b.id, e.target.value); }
+});
+// 알림 배너 닫기
+(function bindAlertClose() {
+  const el = document.getElementById('alertBar');
+  if (!el) return;
+  el.addEventListener('click', e => { if (e.target.closest('.ab-close')) el.classList.remove('show'); });
+})();
 
 function bestDirFor(id) {
   const sS = stopStats(id, 'toCampus').pax, sH = stopStats(id, 'toHome').pax;
@@ -1768,6 +2381,19 @@ modalRoot.addEventListener('click', e => {
   if (act === 'backdrop') { if (e.target === el) closeModal(); return; }
   if (act === 'close') { closeModal(); return; }
   if (act === 'confirm') { const cb = state.modalCb; state.modalCb = null; if (cb) cb(); return; }
+  if (act === 'pin-key') { pinPress(el.dataset.k); return; }
+  if (act === 'pin-save') {
+    const v = (($('#newPin') || {}).value || '').trim();
+    const err = $('#pinChangeErr');
+    if (!/^[0-9]{4}$/.test(v)) { if (err) { err.hidden = false; err.textContent = '숫자 4자리로 입력해 주세요.'; } return; }
+    saveAdminPin(v); closeModal(); toast(`관리자 PIN을 ${v} 로 바꿨어요`);
+    return;
+  }
+  if (act === 'm-auth') { openPinModal(() => switchMode('admin')); return; }
+  if (act === 'm-notice') { openNoticeModal(); return; }
+  if (act === 'notice-save') { const v = ($('#noticeInput') || {}).value || ''; saveNotice(v); closeModal(); return; }
+  if (act === 'notice-clear') { saveNotice(''); closeModal(); return; }
+  if (act === 'm-pin') { openPinChangeModal(); return; }
   if (act === 'bk-submit') {
     const name = ($('#bkName') && $('#bkName').value || '').trim();
     const phone = ($('#bkPhone') && $('#bkPhone').value || '').trim();
@@ -1869,19 +2495,43 @@ $('#zoombox').addEventListener('click', e => {
   zoomBy(el.dataset.map === 'zin' ? 0.66 : 1.5);
 });
 
-/* 상단 모드 전환 · 메뉴 */
+/* 상단 모드 전환 · 알림음 · 메뉴 */
 $('#tabPassenger').addEventListener('click', () => switchMode('passenger'));
-$('#tabAdmin').addEventListener('click', () => switchMode('admin'));
+$('#tabAdmin').addEventListener('click', () => {
+  if (state.mode === 'admin') return;
+  if (isAdminAuthed()) { switchMode('admin'); return; }
+  openPinModal(() => switchMode('admin'), '관리자 인증');
+});
 $('#menuBtn').addEventListener('click', openMenu);
+(function bindBell() {
+  const bb = document.getElementById('bellBtn');
+  if (!bb) return;
+  bb.addEventListener('click', () => {
+    soundOn = !soundOn;
+    try { localStorage.setItem(SOUND_KEY, soundOn ? '1' : '0'); } catch (e) {}
+    unlockAudio();
+    if (soundOn) {
+      playChime('chime'); vibrate(80);
+      if (typeof Notification !== 'undefined' && Notification.permission === 'default') { try { Notification.requestPermission(); } catch (e) {} }
+      toast('알림음 ON · 새 예약이 오면 소리로 알려드려요');
+    } else toast('알림음 OFF · 배너로만 알려드려요');
+    updateChrome();
+  });
+  document.addEventListener('pointerdown', unlockAudio, { once: true });
+  document.addEventListener('keydown', unlockAudio, { once: true });
+})();
+// PIN 모달에서 PC 키보드로도 입력 가능
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('pinDots')) return;
+  if (/^[0-9]$/.test(e.key)) { e.preventDefault(); pinPress(e.key); }
+  else if (e.key === 'Backspace') { e.preventDefault(); pinPress('del'); }
+  else if (e.key === 'Enter') { e.preventDefault(); pinPress('ok'); }
+});
 
-/* 다른 탭/기기에서 저장값이 바뀌면 다시 그린다 */
+/* 다른 탭에서 내 번호표 저장값이 바뀌면 반영 (실시간 DB 사용 중에는 원격 구독이 처리) */
 window.addEventListener('storage', e => {
-  if (!e.key || !e.key.startsWith('suwonCarpool.')) return;
-  const d = DataAdapter.load();
-  state.bookings = d.bookings; state.cars = d.cars; state.seq = d.seq; state.myId = d.myId; state.stopTimes = d.stopTimes;
-  if (!carById(state.carId)) state.carId = d.cars[0].id;
-  ensurePassengerSlot();
-  syncCarPositions();
+  if (fbRoot || !e.key || e.key !== KEYS.myBooking) return;
+  state.myId = DataAdapter.loadMyBookingId();
   render();
 });
 
@@ -1900,17 +2550,26 @@ function boot() {
   $('#fitIco').innerHTML = ICON.fit;
   $('#menuBtn').innerHTML = ICON.dots;
 
-  const d = DataAdapter.load();
-  state.bookings = d.bookings;
-  state.cars = d.cars;
-  state.seq = d.seq;
-  state.myId = d.myId;
-  state.stopTimes = d.stopTimes;
-  const savedSel = DataAdapter.loadSelectedCar();
-  state.carId = (savedSel && d.cars.some(c => c.id === savedSel)) ? savedSel : d.cars[0].id;
+  // 기사님 전용 링크: ?car=1 ~ ?car=10
+  try {
+    const cp = parseInt(new URLSearchParams(location.search).get('car') || '', 10);
+    if (cp >= 1 && cp <= 10) state.driverCarNo = cp;
+  } catch (e) {}
+  try { soundOn = localStorage.getItem(SOUND_KEY) !== '0'; } catch (e) {}
 
-  // 첫 진입은 항상 관리자 화면 (사용자 지시: 운영자/관리자용 먼저)
-  state.mode = 'admin';
+  const d = DataAdapter.load();
+  applySnapshot(d);
+  state.myId = DataAdapter.loadMyBookingId();
+  const savedSel = DataAdapter.loadSelectedCar();
+  if (state.driverCarNo) {
+    const dc = state.cars.find(c => carNoOf(c) === state.driverCarNo) || state.cars[state.driverCarNo - 1];
+    state.carId = dc ? dc.id : (d.cars[0] ? d.cars[0].id : null);
+  } else {
+    state.carId = (savedSel && d.cars.some(c => c.id === savedSel)) ? savedSel : (d.cars[0] ? d.cars[0].id : null);
+  }
+
+  // 일반 URL 첫 진입은 탑승자 화면 · 관리자 인증(세션 유지) 또는 기사님 링크(?car=N)면 관리자 화면
+  state.mode = (state.driverCarNo || isAdminAuthed()) ? 'admin' : 'passenger';
   state.pStop = 'suwon';
   state.pDir = 'toCampus';
   ensurePassengerSlot();
@@ -1920,6 +2579,8 @@ function boot() {
   setInterval(tickCarTrips, 500);
   render();
   requestAnimationFrame(() => fitAll(false));
+  initRealtime();
+  if (state.driverCarNo) setTimeout(() => toast(`기사님 화면 · ${state.driverCarNo}호차 링크로 접속했어요`, 2600), 400);
 }
 boot();
 </script>
