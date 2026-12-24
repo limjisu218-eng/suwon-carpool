@@ -551,6 +551,80 @@ h1,h2,h3,p{margin:0;}
 .ns-check{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:13px; font-weight:800; color:#374151;}
 .ns-check input{width:20px; height:20px; accent-color:var(--green);}
 .bk-row select{flex:1 1 auto; min-width:0; max-width:210px;}
+
+/* ── 차량 사진 · 차량번호(번호판) ─────────────────── */
+.plate-badge{display:inline-flex; align-items:center; justify-content:center; padding:3px 8px; border-radius:7px; background:#FFFDF5; border:1.5px solid #2B2F36; color:#111827; font-size:13px; font-weight:900; letter-spacing:.3px; white-space:nowrap; line-height:1.2; box-shadow:0 1px 0 rgba(17,24,39,.14); font-variant-numeric:tabular-nums;}
+.plate-badge.lg{font-size:21px; padding:7px 15px; border-radius:10px; letter-spacing:1.2px; border-width:2px;}
+.iv .plate-badge{font-size:15px; padding:4px 10px; align-self:flex-start; margin-top:2px;}
+.carcard-statusrow{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:3px;}
+.carcard-statusrow .carcard-status{margin-top:0; min-width:0; flex:1 1 auto;}
+.carcard-statusrow .plate-badge{flex:none;}
+.carphoto-row{display:flex; align-items:center; gap:8px; margin-top:8px; padding-top:8px; border-top:1px solid #ECE9E2;}
+.carphoto-thumb{flex:none; width:76px; height:54px; padding:0; border:0; border-radius:10px; overflow:hidden; background:#E7E5DF; cursor:pointer; box-shadow:0 2px 6px rgba(15,23,42,.16);}
+.carphoto-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+.carphoto-btns{display:flex; flex-direction:column; gap:5px; flex:1 1 auto; min-width:0;}
+.photo-btn{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:36px; padding:0 10px; border-radius:10px; border:1.5px solid #C7D2FE; background:#EEF2FF; color:#3730A3; font-family:inherit; font-size:12.5px; font-weight:900; cursor:pointer; text-align:center; white-space:nowrap;}
+.photo-btn:active{background:#E0E7FF;}
+.photo-btn.ghost{background:#fff; border-color:#E2E0DA; color:#4B5563;}
+.photo-btn.ghost:active{background:#F1F1EE;}
+.photo-btn.danger{color:var(--danger); border-color:#F0C9C2;}
+.photo-btn.wide{width:100%;}
+.carplate{margin-top:6px; padding-top:6px;}
+.pax-carphoto{display:flex; align-items:stretch; gap:10px; width:100%; margin-top:12px; padding:10px; border-radius:16px; border:1.5px solid var(--green-line); background:#F1FAF5; text-align:left; cursor:pointer; font-family:inherit; color:inherit; box-shadow:0 3px 10px rgba(15,81,50,.08);}
+.pax-carphoto:active{transform:scale(.99);}
+.pax-carphoto img{width:108px; height:80px; border-radius:11px; object-fit:cover; flex:none; background:#E7E5DF; box-shadow:0 2px 8px rgba(15,23,42,.18);}
+.pcp-info{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:4px;}
+.pcp-t{font-size:13px; font-weight:900; color:var(--green-d); letter-spacing:-.2px;}
+.pcp-n{font-size:15px; font-weight:900; letter-spacing:-.2px; color:var(--ink); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.pcp-z{font-size:11px; font-weight:700; color:var(--muted);}
+.modal-back.center .modal-card.photoview{max-width:440px; padding:14px 14px 16px;}
+.pv-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; padding:0 2px;}
+.pv-head b{font-size:16.5px; font-weight:900; letter-spacing:-.2px;}
+.pv-head span{font-size:12.5px; color:var(--muted); font-weight:700;}
+.photoview img{display:block; width:100%; max-height:62dvh; object-fit:contain; border-radius:14px; background:#111827;}
+.pv-plate{display:flex; justify-content:center; margin-top:10px;}
+.pv-hint{font-size:12px; color:var(--muted); text-align:center; margin-top:8px; font-weight:700;}
+.vh-file{position:fixed; left:-9999px; top:0; width:1px; height:1px; opacity:0; pointer-events:none;}
+
+/* ── 세부 경유역(subStops) 칩 ────────────────────── */
+.substop-chips{display:flex; flex-wrap:wrap; gap:6px;}
+.substop-chip{min-height:40px; padding:0 13px; border-radius:11px; border:1.5px solid #E4E1DA; background:#fff; font-family:inherit; font-size:13.5px; font-weight:800; color:#374151; cursor:pointer; letter-spacing:-.2px;}
+.substop-chip:active{transform:scale(.97);}
+.substop-chip.on{border-color:var(--green); background:#EDF6F1; color:var(--green-d); box-shadow:0 2px 8px rgba(20,108,67,.14);}
+.substop-grid{grid-template-columns:repeat(3, 1fr);}
+.substop-grid .time-chip{font-size:12.5px; padding:0 4px; height:40px;}
+.substop-admin{margin-bottom:2px;}
+.chip .c-sub{font-size:11px; font-weight:900; padding:2px 5px; border-radius:5px; background:rgba(20,108,67,.12); color:var(--green-d); white-space:nowrap;}
+.chip.off .c-sub{opacity:.55;}
+.substop-field{margin-top:12px;}
+
+/* ── 거점 · 세부역 관리 모달 ─────────────────────── */
+.stop-manage-list{display:flex; flex-direction:column; gap:8px; margin-top:4px;}
+.stop-manage-card{border:1.5px solid #E9E7E1; border-radius:14px; padding:10px 12px; background:#FBFAF8;}
+.stop-manage-card.is-hidden{background:#F4F3EF; opacity:.86;}
+.smc-top{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.smc-title{font-size:14.5px; font-weight:900; letter-spacing:-.2px; display:flex; align-items:center; gap:5px; min-width:0;}
+.smc-state{font-size:10px; font-weight:900; padding:2px 6px; border-radius:999px; white-space:nowrap;}
+.smc-state.on{background:var(--green-soft); color:var(--green-d);}
+.smc-state.off{background:#E7E5DF; color:#5B6472;}
+.smc-btns{display:flex; gap:5px; flex:none;}
+.mini-btn.ghost-mini{background:#fff; color:#374151; border:1.5px solid #E2E0DA;}
+.mini-btn.danger-mini{background:#fff; color:var(--danger); border:1.5px solid #F0C9C2;}
+.smc-field{display:block; margin-top:7px;}
+.smc-field span{display:block; font-size:11px; font-weight:800; color:#6B7280; margin-bottom:3px;}
+.smc-field input{width:100%; height:40px; border-radius:10px; border:1.5px solid #E2E0DA; background:#fff; padding:0 10px; font-family:inherit; font-size:13.5px; color:var(--ink);}
+.smc-field input:focus{outline:none; border-color:var(--green);}
+.smc-save{margin-top:7px; width:100%; height:38px;}
+.smc-subs{margin-top:9px; padding-top:8px; border-top:1px dashed #E2E0DA;}
+.smc-sub-lbl{font-size:11.5px; font-weight:800; color:#374151; margin-bottom:5px;}
+.smc-sub-lbl span{font-weight:600; color:var(--faint); font-size:10.5px;}
+.smc-sub-list{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:6px;}
+.sm-sub{display:inline-flex; align-items:center; gap:4px; padding:4px 4px 4px 9px; border-radius:999px; font-size:12.5px; font-weight:800; border:1.5px solid #E4E1DA; background:#fff; color:#6B7280;}
+.sm-sub.on{border-color:var(--green-line); background:var(--green-soft); color:var(--green-d);}
+.sm-sub .sub-x{border:0; background:rgba(17,24,39,.08); color:#374151; width:20px; height:20px; border-radius:50%; font-size:13px; font-weight:900; line-height:1; cursor:pointer; padding:0;}
+.sm-sub .sub-x:active{background:rgba(192,57,43,.18); color:var(--danger);}
+.smc-sub-empty{font-size:11.5px; color:var(--faint); font-weight:700;}
+.dtag.off{background:#9AA1AC;}
 </style>
 </head>
 <body>
@@ -589,6 +663,7 @@ h1,h2,h3,p{margin:0;}
 
   <section id="sheet" aria-live="polite"></section>
   <div id="modalRoot"></div>
+  <input type="file" id="carPhotoInput" accept="image/*" capture="environment" class="vh-file" aria-hidden="true" tabindex="-1">
   <div id="toast" role="status"></div>
 </div>
 
@@ -642,7 +717,19 @@ const STOPS = [
   { id: 'gangnam',  name: '강남',   detail: '강남역 11번 출구 앞',            lat: 37.4979, lng: 127.0276 },
   { id: 'incheon',  name: '인천',   detail: '부평역 1번 출구 앞',             lat: 37.4720, lng: 127.7120 }
 ];
-STOPS.forEach(s => { s.km = kmOf(s.lat, s.lng); s.defaultDetail = s.detail; });
+STOPS.forEach(s => { s.km = kmOf(s.lat, s.lng); s.defaultDetail = s.detail; s.baseName = s.name; });
+// 거점별 세부 경유지(인근 동선 역 · 수원대 방향 정방향 순서, 귀가행은 역순 하차 지점)
+const SUB_STOPS = {
+  suwon:      ['수원역 4번출구', '고색역', '오목천역'],
+  byeongjeom: ['병점역', '안녕동', '기배동'],
+  dongtan:    ['동탄역(SRT)', '메타폴리스', '동탄호수공원'],
+  seongnam:   ['가천대역', '태평역', '모란역', '야탑역'],
+  songpa:     ['잠실역', '석촌역', '가락시장역', '장지역'],
+  sadang:     ['사당역', '남태령역', '인덕원역'],
+  gangnam:    ['신논현역', '강남역', '양재역', '양재시민의숲'],
+  incheon:    ['부평역', '인천터미널', '오이도역', '어천역']
+};
+STOPS.forEach(s => { s.subStops = (SUB_STOPS[s.id] || []).slice(); });
 function applyCustomStops(rawCustom) {
   const m = rawCustom && typeof rawCustom === 'object' ? rawCustom : {};
   for (let i = STOPS.length - 1; i >= 0; i--) {
@@ -654,7 +741,7 @@ function applyCustomStops(rawCustom) {
     if (!isFinite(lat) || !isFinite(lng) || (!cs.lat && !cs.lng)) return;
     if (lat === 0 && lng === 0) return;
     const ex = STOPS.find(s => s.id === id);
-    const obj = { id, name: cs.name || '새 거점', detail: cs.detail || '탑승자 요청 거점', defaultDetail: cs.detail || '탑승자 요청 거점', lat, lng, custom: true };
+    const obj = { id, name: cs.name || '새 거점', baseName: cs.name || '새 거점', detail: cs.detail || '탑승자 요청 거점', defaultDetail: cs.detail || '탑승자 요청 거점', lat, lng, custom: true };
     obj.km = kmOf(lat, lng);
     if (ex) Object.assign(ex, obj); else STOPS.push(obj);
   });
@@ -662,6 +749,10 @@ function applyCustomStops(rawCustom) {
 function applyStopDetails(details) {
   const m = details && typeof details === 'object' ? details : {};
   STOPS.forEach(s => { const v = m[s.id] && String(m[s.id]).trim(); s.detail = v || s.defaultDetail || s.detail; });
+}
+function applyStopNames(names) {
+  const m = names && typeof names === 'object' ? names : {};
+  STOPS.forEach(s => { const v = m[s.id] && String(m[s.id]).trim(); s.name = v || s.baseName || s.name; });
 }
 const stopById = id => STOPS.find(s => s.id === id);
 const stopKm = id => stopById(id).km;
@@ -745,6 +836,26 @@ function normalizeRemote(raw) {
   });
   const meta = raw.meta || {};
   const noticeObj = meta.notice && typeof meta.notice === 'object' ? meta.notice : null;
+  // 세부 경유역 목록 관리자 수정본(customSubStops) — { use:true, items:{0:'역',1:'역'} } · node 없음 = 기본 목록
+  const rawSub = (raw.customSubStops && typeof raw.customSubStops === 'object') ? raw.customSubStops : {};
+  const customSubStops = {};
+  Object.keys(rawSub).forEach(id => {
+    const v = rawSub[id];
+    if (!v || typeof v !== 'object' || !v.use) return;
+    const it = (v.items && typeof v.items === 'object') ? v.items : {};
+    customSubStops[id] = Object.keys(it).map(k => ({ k, n: Number(k) }))
+      .sort((a, b) => (isFinite(a.n) && isFinite(b.n) ? a.n - b.n : String(a.k).localeCompare(String(b.k))))
+      .map(x => String(it[x.k])).filter(Boolean);
+  });
+  // 거점별 세부역 ON/OFF — 미설정 역은 전체 ON
+  const subOnSrc = (raw.subStopsEnabled && typeof raw.subStopsEnabled === 'object') ? raw.subStopsEnabled : {};
+  const subStopsEnabled = {};
+  STOPS.forEach(s => {
+    const list = Array.isArray(customSubStops[s.id]) ? customSubStops[s.id] : (s.subStops || []);
+    if (!list.length) return;
+    const m = (subOnSrc[s.id] && typeof subOnSrc[s.id] === 'object') ? subOnSrc[s.id] : {};
+    const o = {}; list.forEach(n => { o[n] = m[n] !== false; }); subStopsEnabled[s.id] = o;
+  });
   return {
     bookings: mapToArr(raw.bookings).sort((a, b) => (a.no || 0) - (b.no || 0) || (a.createdAt || 0) - (b.createdAt || 0)),
     cars: mapToArr(raw.cars).sort((a, b) => carNoOf(a) - carNoOf(b) || String(a.id).localeCompare(String(b.id))),
@@ -755,10 +866,14 @@ function normalizeRemote(raw) {
     carNotes: (raw.notes && raw.notes.car) || {},
     bookingNotes: (raw.notes && raw.notes.booking) || {},
     stopDetails: (meta.stopDetails && typeof meta.stopDetails === 'object') ? meta.stopDetails : {},
+    stopNames: (meta.stopNames && typeof meta.stopNames === 'object') ? meta.stopNames : {},
+    hiddenStops: (raw.hiddenStops && typeof raw.hiddenStops === 'object') ? raw.hiddenStops : {},
+    customSubStops,
     contactUrl: typeof meta.contactUrl === 'string' ? meta.contactUrl : '',
     stats: (raw.stats && typeof raw.stats === 'object') ? raw.stats : {},
     inquiries: mapToArr(raw.inquiries).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)),
-    customStops: (raw.customStops && typeof raw.customStops === 'object') ? raw.customStops : {}
+    customStops: (raw.customStops && typeof raw.customStops === 'object') ? raw.customStops : {},
+    subStopsEnabled
   };
 }
 
@@ -771,15 +886,16 @@ const DataAdapter = {
   load() {
     const cache = this._get(CACHE_KEY, null);
     if (cache && cache.cars && Object.keys(cache.cars).length) { applyCustomStops(cache.customStops); return normalizeRemote(cache); }
-    return { bookings: [], cars: seedCars(), seq: 1, stopTimes: seedStopTimes(), adminPin: DEFAULT_PIN, notice: null, carNotes: {}, bookingNotes: {}, stopDetails: {}, contactUrl: '', stats: {}, inquiries: [], customStops: {} };
+    return { bookings: [], cars: seedCars(), seq: 1, stopTimes: seedStopTimes(), adminPin: DEFAULT_PIN, notice: null, carNotes: {}, bookingNotes: {}, stopDetails: {}, stopNames: {}, hiddenStops: {}, customSubStops: {}, contactUrl: '', stats: {}, inquiries: [], customStops: {}, subStopsEnabled: {} };
   },
   saveCache(raw) { this._set(CACHE_KEY, raw); },
   saveLocalSnapshot() {
     this._set(CACHE_KEY, {
       bookings: toMap(state.bookings), cars: toMap(state.cars), stopTimes: state.stopTimes,
-      meta: { seq: state.seq, adminPin: state.adminPin, notice: state.notice, contactUrl: state.contactUrl || null, stopDetails: state.stopDetails || null },
+      meta: { seq: state.seq, adminPin: state.adminPin, notice: state.notice, contactUrl: state.contactUrl || null, stopDetails: state.stopDetails || null, stopNames: state.stopNames || null },
       notes: { car: state.carNotes, booking: state.bookingNotes },
-      stats: state.stats || null, inquiries: toMap(state.inquiries), customStops: state.customStops || {}
+      stats: state.stats || null, inquiries: toMap(state.inquiries), customStops: state.customStops || {},
+      subStopsEnabled: state.subStopsEnabled || {}, customSubStops: state.customSubStops || {}, hiddenStops: state.hiddenStops || {}
     });
   },
   saveMyBookingId(id) { if (id == null) this._del(KEYS.myBooking); else this._set(KEYS.myBooking, id); },
@@ -878,7 +994,12 @@ function applySnapshot(d) {
   state.stats = d.stats || {};
   state.inquiries = d.inquiries || [];
   state.customStops = d.customStops || {};
+  state.subStopsEnabled = d.subStopsEnabled || {};
+  state.stopNames = d.stopNames || {};
+  state.hiddenStops = d.hiddenStops || {};
+  state.customSubStops = d.customSubStops || {};
   applyStopDetails(state.stopDetails);
+  applyStopNames(state.stopNames);
   if (!state.carId || !d.cars.some(c => c.id === state.carId)) state.carId = d.cars[0] ? d.cars[0].id : null;
 }
 
@@ -984,7 +1105,8 @@ function detectAlerts(prevRaw, raw) {
     if (fresh.length) {
       const b = curB[fresh[0]];
       const s = stopById(b.stopId);
-      const place = dirOf(b) === 'toHome' ? `${s ? s.name : ''} 귀가` : (s ? s.name : '');
+      const placeBase = dirOf(b) === 'toHome' ? `${s ? s.name : ''} 귀가` : (s ? s.name : '');
+      const place = b.subStop ? `${placeBase} · ${b.subStop}` : placeBase;
       const more = fresh.length > 1 ? ` 외 ${fresh.length - 1}건` : '';
       alertUser(`🔔 [${place} ${b.timeSlot || ''}] 새 예약이 들어왔어요! ${b.no}번 · ${b.pax}명${b.name ? ' · ' + b.name : ''}${more}`, { kind: 'new' });
     }
@@ -1073,6 +1195,68 @@ function saveCarNote(carId, text) {
   render();
   toast(t ? '1줄 쪽지를 저장했어요 · 탑승자 번호표에 바로 보여요' : '차량 쪽지를 지웠어요');
 }
+/* ── 차량 사진(최대 640px · JPEG 0.72) · 차량번호 ─────────── */
+function normalizePlate(v) { return String(v || '').replace(/\s+/g, ' ').trim().slice(0, 12); }
+function saveCarPlate(carId, value) {
+  const c = carById(carId); if (!c) return;
+  const v = normalizePlate(value);
+  if (v) c.plate = v; else delete c.plate;
+  c.lastUpdate = Date.now();
+  saveCar();
+  render();
+  toast(v ? `차량번호 저장 · ${v} · 탑승자 번호표에 표시돼요` : '차량번호를 지웠어요');
+}
+function processCarPhoto(file, cb) {
+  try {
+    const fr = new FileReader();
+    fr.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const MAX = 640;
+          const ow = img.naturalWidth || img.width || MAX, oh = img.naturalHeight || img.height || MAX;
+          const s = Math.min(1, MAX / Math.max(ow, oh));
+          const w = Math.max(1, Math.round(ow * s)), h = Math.max(1, Math.round(oh * s));
+          const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          let out = cv.toDataURL('image/jpeg', 0.72);
+          // Data URL 이 너무 크면(130KB 초과) 품질을 단계적으로 낮춰 재시도
+          for (let q = 0.62; out.length > 130000 && q >= 0.36; q -= 0.08) out = cv.toDataURL('image/jpeg', q);
+          cb(out);
+        } catch (e) { cb(null); }
+      };
+      img.onerror = () => cb(null);
+      img.src = fr.result;
+    };
+    fr.onerror = () => cb(null);
+    fr.readAsDataURL(file);
+  } catch (e) { cb(null); }
+}
+function setCarPhoto(carId, dataUrl) {
+  const c = carById(carId); if (!c || !dataUrl) return;
+  c.photo = dataUrl; c.lastUpdate = Date.now();
+  saveCar();
+  render();
+  toast(`${c.label} 차량 사진을 등록했어요 · 탑승자 번호표에 보여요`);
+}
+function deleteCarPhoto(carId) {
+  const c = carById(carId); if (!c) return;
+  delete c.photo; c.lastUpdate = Date.now();
+  saveCar();
+  render();
+  toast(`${c.label} 차량 사진을 삭제했어요`);
+}
+function openCarPhotoModal(carId) {
+  const c = carById(carId); if (!c || !c.photo) return;
+  openModal(`<div class="modal-back center" data-mact="backdrop"><div class="modal-card photoview" role="dialog" aria-modal="true">
+      <div class="pv-head"><div><b>${esc(c.label)}</b> <span>${esc(c.name)}</span></div><button class="x" data-mact="close" aria-label="닫기">${ICON.x}</button></div>
+      <img src="${esc(c.photo)}" alt="${esc(c.name)} 차량 사진">
+      ${c.plate ? `<div class="pv-plate"><span class="plate-badge lg">${esc(c.plate)}</span></div>` : ''}
+      <p class="pv-hint">이 차량에 타세요 · 번호판과 외관을 확인해 주세요</p>
+    </div></div>`);
+}
 function saveBookingNote(bookingId, text) {
   const t = String(text || '').trim().slice(0, 70);
   fbUpdate(t ? { ['notes/booking/' + bookingId]: { text: t, updatedAt: Date.now() } } : { ['notes/booking/' + bookingId]: null });
@@ -1140,10 +1324,16 @@ const state = {
   stModalStop: 'suwon', // 관리자: 거점 시간 설정 모달의 거점
   stopTimes: {},        // 거점별 탑승 가능 시간 { stopId: ['14시', ...] }
   stopDetails: {},      // 관리자 지정 집결지 안내 { stopId: text }
+  stopNames: {},        // 관리자 지정 거점 이름 { stopId: text }
+  hiddenStops: {},      // 숨김 처리한 거점 { stopId: true }
+  customSubStops: {},   // 관리자 수정 세부역 목록 { stopId: [역명, ...] } — 없으면 기본 목록
   contactUrl: '',       // 비상 오픈채팅/연락처
   stats: {},            // 누적 운행 실적 { totalTrips, totalPassengers, byStop, byCar }
   inquiries: [],        // 탑승 문의 · 새 거점 요청
   customStops: {},      // 관리자가 연 추가 거점
+  subStopsEnabled: {},  // 거점별 세부역 ON/OFF { stopId: { 역명: true/false } } — 없으면 전체 ON
+  subStop: null,        // 탑승자: 선택한 세부 탑승지 (경유 역)
+  photoTarget: null,    // 사진 등록 대상 차량 ID
   myInquiryIds: [],     // 내가 보낸 문의 ID (localStorage 복구)
   _pendingInq: {},      // 서버 에코 전 로컬 문의
   inqChatId: null,      // 관리자 채팅 모달로 연 문의 ID
@@ -1187,8 +1377,140 @@ const stopTimesOf = id => state.stopTimes[id] || [];
 const isSlotOpen = (id, slot) => stopTimesOf(id).includes(slot);
 const openSlotsOf = (id, dir) => slotsForDir(dir || 'toCampus').filter(t => isSlotOpen(id, t));
 function ensurePassengerSlot() {
+  const vis = visibleStops();
+  if (vis.length && !vis.some(s => s.id === state.pStop)) state.pStop = vis[0].id;
   const open = openSlotsOf(state.pStop, state.pDir);
   if (!state.timeSlot || !open.includes(state.timeSlot)) state.timeSlot = open[0] || null;
+  ensurePassengerSubStop();
+}
+/* 거점별 세부 경유지(인근 동선 역) — 관리자 ON/OFF, 미설정 시 전체 ON */
+const isStopHidden = id => !!(state.hiddenStops && state.hiddenStops[id]);
+const visibleStops = () => STOPS.filter(s => !isStopHidden(s.id));
+const subStopsOf = id => {
+  const s = stopById(id); if (!s) return [];
+  const ov = state.customSubStops && state.customSubStops[id];
+  return Array.isArray(ov) ? ov : (s.subStops || []);
+};
+function subStopOn(stopId, name) { const m = state.subStopsEnabled && state.subStopsEnabled[stopId]; return !(m && m[name] === false); }
+function enabledSubStops(stopId) { return subStopsOf(stopId).filter(n => subStopOn(stopId, n)); }
+function ensurePassengerSubStop() {
+  const en = enabledSubStops(state.pStop);
+  if (!en.length) { state.subStop = null; return; }
+  if (!en.includes(state.subStop)) state.subStop = en[0];
+}
+function toggleSubStop(stopId, name) {
+  const all = subStopsOf(stopId); if (!all.includes(name)) return;
+  const cur = {}; all.forEach(n => { cur[n] = subStopOn(stopId, n); });
+  cur[name] = !cur[name];
+  state.subStopsEnabled = Object.assign({}, state.subStopsEnabled, { [stopId]: cur });
+  fbUpdate({ ['subStopsEnabled/' + stopId]: cur });
+  ensurePassengerSubStop();
+  render();
+  toast(`${stopById(stopId).name} · ${name} ${cur[name] ? 'ON' : 'OFF'}`);
+}
+function setSubStops(stopId, mode) {
+  const all = subStopsOf(stopId); if (!all.length) return;
+  const cur = {}; all.forEach(n => { cur[n] = (mode === 'all'); });
+  state.subStopsEnabled = Object.assign({}, state.subStopsEnabled, { [stopId]: cur });
+  fbUpdate({ ['subStopsEnabled/' + stopId]: cur });
+  ensurePassengerSubStop();
+  render();
+  toast(`${stopById(stopId).name} 세부역 ${mode === 'all' ? '전체 ON' : '전체 OFF'}`);
+}
+const stopLabelOf = (stopId, sub) => { const s = stopById(stopId); return s ? s.name + (sub ? ' · ' + sub : '') : ''; };
+/* ── 거점 관리: 이름·집결지 저장, 숨기기, 커스텀 거점 삭제, 세부역 편집 ── */
+function saveStopInfo(stopId, name, detail) {
+  const s = stopById(stopId); if (!s) return false;
+  const nm = String(name || '').trim().slice(0, 14);
+  const dt = String(detail || '').trim().slice(0, 60);
+  if (!nm) { toast('거점 이름을 입력해 주세요'); return false; }
+  const baseName = s.baseName || s.name;
+  const nextNames = Object.assign({}, state.stopNames);
+  if (nm !== baseName) nextNames[stopId] = nm; else delete nextNames[stopId];
+  state.stopNames = nextNames;
+  const nextDetails = Object.assign({}, state.stopDetails);
+  const defDetail = s.defaultDetail || '';
+  if (dt && dt !== defDetail) nextDetails[stopId] = dt; else delete nextDetails[stopId];
+  state.stopDetails = nextDetails;
+  const u = {}; u['meta/stopNames/' + stopId] = nextNames[stopId] || null; u['meta/stopDetails/' + stopId] = nextDetails[stopId] || null;
+  fbUpdate(u);
+  applyStopNames(nextNames); applyStopDetails(nextDetails);
+  render();
+  toast(`${nm} 거점 정보를 저장했어요`);
+  return true;
+}
+function toggleHiddenStop(stopId) {
+  const s = stopById(stopId); if (!s) return;
+  const next = !isStopHidden(stopId);
+  if (next && visibleStops().filter(x => x.id !== stopId).length === 0) { toast('최소 1개 거점은 켜두어야 해요'); return; }
+  state.hiddenStops = Object.assign({}, state.hiddenStops);
+  if (next) state.hiddenStops[stopId] = true; else delete state.hiddenStops[stopId];
+  fbUpdate({ ['hiddenStops/' + stopId]: next ? true : null });
+  if (next) {
+    if (state.pStop === stopId) { const v = visibleStops()[0]; if (v) state.pStop = v.id; }
+    state.idlePick = null;
+  }
+  ensurePassengerSlot();
+  render();
+  if (document.querySelector('.stop-manage')) openStopManageModal();
+  toast(next ? `${s.name} 거점을 숨김 · 탑승자 화면·지도에서 안 보여요` : `${s.name} 거점을 다시 켰어요`);
+}
+function deleteCustomStop(stopId) {
+  const s = stopById(stopId); if (!s || !s.custom) return;
+  const nextCustom = Object.assign({}, state.customStops); delete nextCustom[stopId]; state.customStops = nextCustom;
+  state.hiddenStops = Object.assign({}, state.hiddenStops); delete state.hiddenStops[stopId];
+  state.stopNames = Object.assign({}, state.stopNames); delete state.stopNames[stopId];
+  state.stopDetails = Object.assign({}, state.stopDetails); delete state.stopDetails[stopId];
+  state.subStopsEnabled = Object.assign({}, state.subStopsEnabled); delete state.subStopsEnabled[stopId];
+  state.customSubStops = Object.assign({}, state.customSubStops); delete state.customSubStops[stopId];
+  const nextST = Object.assign({}, state.stopTimes); delete nextST[stopId]; state.stopTimes = nextST;
+  state.bookings.forEach(b => { if (b.stopId === stopId && (b.status === 'waiting' || b.status === 'assigned')) { b.status = 'cancelled'; b.cancelledAt = Date.now(); b.carId = null; } });
+  state.cars.forEach(c => { if (c.currentStop === stopId && (c.status === 'boarding' || c.status === 'driving')) { c.status = 'idle'; c.currentStop = null; c.tripPax = 0; c.tripWalkin = 0; c.tripFrom = null; c.lastUpdate = Date.now(); } });
+  fbUpdate({
+    ['customStops/' + stopId]: null, ['stopTimes/' + stopId]: null, ['meta/stopDetails/' + stopId]: null, ['meta/stopNames/' + stopId]: null,
+    ['hiddenStops/' + stopId]: null, ['subStopsEnabled/' + stopId]: null, ['customSubStops/' + stopId]: null
+  });
+  applyCustomStops(state.customStops);
+  if (state.pStop === stopId) { const v = visibleStops()[0]; state.pStop = v ? v.id : 'suwon'; }
+  saveBookings(); saveCar();
+  ensurePassengerSlot();
+  render();
+  toast(`${s.name} 거점을 완전히 삭제했어요`);
+}
+function saveCustomSubStops(stopId, list) {
+  const s = stopById(stopId); if (!s) return;
+  const arr = (list || []).map(x => String(x || '').trim().slice(0, 16)).filter((x, i, a) => x && a.indexOf(x) === i).slice(0, 12);
+  const base = s.subStops || [];
+  const sameAsBase = arr.length === base.length && arr.every((x, i) => x === base[i]);
+  const prevOn = state.subStopsEnabled[stopId] || {};
+  const o = {}; arr.forEach(n => { o[n] = prevOn[n] !== false; });
+  const nextSub = Object.assign({}, state.customSubStops);
+  if (sameAsBase) delete nextSub[stopId]; else nextSub[stopId] = arr;
+  state.customSubStops = nextSub;
+  state.subStopsEnabled = Object.assign({}, state.subStopsEnabled, { [stopId]: o });
+  const items = {}; arr.forEach((n, i) => { items[i] = n; });
+  fbUpdate({
+    ['customSubStops/' + stopId]: sameAsBase ? null : { use: true, items: arr.length ? items : null },
+    ['subStopsEnabled/' + stopId]: arr.length ? o : null
+  });
+  if (state.subStop && !arr.includes(state.subStop)) state.subStop = null;
+  ensurePassengerSubStop();
+  render();
+}
+function addSubStop(stopId, name) {
+  const nm = String(name || '').trim().slice(0, 16);
+  if (!nm) { toast('세부역 이름을 입력해 주세요'); return false; }
+  const list = subStopsOf(stopId).slice();
+  if (list.includes(nm)) { toast('이미 있는 세부역이에요'); return false; }
+  list.push(nm);
+  saveCustomSubStops(stopId, list);
+  toast(`${stopById(stopId).name} · ${nm} 세부역을 추가했어요`);
+  return true;
+}
+function removeSubStop(stopId, name) {
+  const list = subStopsOf(stopId).filter(x => x !== name);
+  saveCustomSubStops(stopId, list);
+  toast(`${stopById(stopId).name} · ${name} 세부역을 제거했어요`);
 }
 function toggleStopTime(stopId, slot, opts = {}) {
   const set = new Set(stopTimesOf(stopId));
@@ -1516,6 +1838,7 @@ function renderPins() {
   const mb = myBooking();
   const selId = admin ? activeCarStop() : (mb ? mb.stopId : state.pStop);
   STOPS.forEach(s => {
+    if (isStopHidden(s.id)) return;   // 숨김(OFF) 거점은 지도에서도 숨긴다
     const st = stopStats(s.id);
     const sel = selId === s.id;
     const html = `<button class="pin stop ${sel ? 'sel' : ''}" data-stop="${s.id}" aria-label="${s.name} 거점, ${st.pax ? st.pax + '명 대기' : '대기 없음'}">` +
@@ -1568,7 +1891,7 @@ function render() {
   const prevScroll = sc ? sc.scrollTop : 0;
   // 쪽지 입력 중에 실시간 갱신으로 다시 그려져도 타이핑이 날아가지 않게 값·포커스 보존
   const ae = document.activeElement;
-  const keep = (ae && (ae.id === 'carNoteInput' || ae.id === 'bookingNoteInput' || (ae.id && ae.id.indexOf('inqInput-') === 0))) ? { id: ae.id, val: ae.value } : null;
+  const keep = (ae && (ae.id === 'carNoteInput' || ae.id === 'carPlateInput' || ae.id === 'bookingNoteInput' || (ae.id && ae.id.indexOf('inqInput-') === 0))) ? { id: ae.id, val: ae.value } : null;
   state._key = key;
   sheet.innerHTML = gripHtml() + `<div class="sheet-content">${state.mode === 'admin' ? adminSheet() : passengerSheet()}</div>`;
   if (key === prevKey) { const sc2 = sheet.querySelector('.sheet-scroll'); if (sc2) sc2.scrollTop = prevScroll; }
@@ -1695,7 +2018,7 @@ function timeChipsPassenger() {
 }
 function passengerBooking() {
   const isHome = state.pDir === 'toHome';
-  const rows = STOPS.map(s => {
+  const rows = visibleStops().map(s => {
     const st = stopStats(s.id, state.pDir);
     const sel = state.pStop === s.id;
     const openCnt = openSlotsOf(s.id, state.pDir).length;
@@ -1781,6 +2104,19 @@ function passengerStatus(b) {
       : `<button class="btn btn-primary full reconfirm-btn" data-act="p-reconfirm">🙋 지금 타러 가요!</button>`)
     : '';
   const who = (b.name || b.phone4) ? `<div class="irow"><span class="il">예약자</span><div class="iv"><b>${esc(b.name || '이름 없음')}</b>${b.phone4 ? `<span>연락처 뒷4자리 ${esc(b.phone4)}</span>` : ''}</div></div>` : '';
+  const stopLabel = b.subStop ? `${stop.name} · ${b.subStop}` : stop.name;
+  const carPlateBadge = car && car.plate && (b.status === 'assigned' || b.status === 'riding') ? `<span class="plate-badge">${esc(car.plate)}</span>` : '';
+  const paxPhoto = (b.status === 'assigned' && car && car.photo)
+    ? `<button class="pax-carphoto" data-act="p-photo-view" aria-label="${esc(car.name)} 차량 사진 크게 보기">
+        <img src="${esc(car.photo)}" alt="${esc(car.name)} 차량 사진">
+        <div class="pcp-info">
+          <div class="pcp-t">🚗 이 차량에 타세요</div>
+          <div class="pcp-n">${esc(car.name)}</div>
+          ${car.plate ? `<span class="plate-badge">${esc(car.plate)}</span>` : ''}
+          <div class="pcp-z">탭해서 크게 보기 · 번호판 확인</div>
+        </div>
+      </button>`
+    : '';
   const action = b.status === 'done'
     ? `<button class="btn btn-primary full" data-act="p-new">새 예약하기</button>`
     : b.status === 'riding'
@@ -1803,14 +2139,15 @@ function passengerStatus(b) {
         <div class="no-badge big"><span class="n">${b.no}</span><span class="t">번호표</span></div>
         <div class="status-text"><div class="st-title">${title}</div><div class="st-sub">${esc(sub)}</div></div>
       </div>
+      ${paxPhoto}
       ${eta}
       ${hotBadges}
       ${reconfirm}
       <div class="info-rows">
-        <div class="irow"><span class="il">${isHome ? '도착' : '탈 곳'}</span><div class="iv"><b>${isHome ? `대운동장 → ${stop.name}` : stop.name}</b><div class="stop-detail-line">📍 ${esc(stop.detail)}</div></div></div>
+        <div class="irow"><span class="il">${isHome ? '도착' : '탈 곳'}</span><div class="iv"><b>${isHome ? `대운동장 → ${esc(stopLabel)}` : esc(stopLabel)}</b><div class="stop-detail-line">📍 ${esc(b.subStop ? b.subStop + ' 승차' : stop.detail)}</div></div></div>
         <div class="irow"><span class="il">시간</span><div class="iv"><b>탑승 시간: ${esc(slot)}</b>${isHome ? '<span>귀가행</span>' : ''}</div></div>
         <div class="irow"><span class="il">인원</span><div class="iv"><b>${b.pax}명</b></div></div>
-        <div class="irow"><span class="il">차</span><div class="iv"><b>${esc(carLine)}</b>${carSub ? `<span>${esc(carSub)}</span>` : ''}</div></div>
+        <div class="irow"><span class="il">차</span><div class="iv"><b>${esc(carLine)}</b>${carPlateBadge}${carSub ? `<span>${esc(carSub)}</span>` : ''}</div></div>
         ${who}
       </div>
       ${notesBlock}
@@ -1877,15 +2214,36 @@ function carCard() {
       ? (isHome ? `운행 중 · ${stopById(c.currentStop).name}로 이동` : '운행 중 · 대운동장으로 이동')
       : '대기 중 · 대운동장';
   const note = state.carNotes[c.id] ? state.carNotes[c.id].text : '';
+  const plate = c.plate ? String(c.plate) : '';
+  const photoHtml = c.photo
+    ? `<div class="carphoto-row">
+        <button class="carphoto-thumb" data-act="a-photo-view" aria-label="${esc(c.label)} 차량 사진 크게 보기"><img src="${esc(c.photo)}" alt="${esc(c.name)} 차량 사진"></button>
+        <div class="carphoto-btns">
+          <label class="photo-btn" for="carPhotoInput">📷 사진 변경</label>
+          <button class="photo-btn ghost danger" data-act="a-photo-del">사진 삭제</button>
+        </div>
+      </div>`
+    : `<div class="carphoto-row"><label class="photo-btn wide" for="carPhotoInput">📷 차량 사진 등록</label></div>`;
   return `<div class="carcard">
       <div class="carcard-top">
         <div class="carcard-name">${esc(c.name)}</div>
         <div class="carcard-seats"><b>${pax}</b>/${c.seats}석</div>
       </div>
-      <div class="carcard-status">${esc(statusLine)}</div>
+      <div class="carcard-statusrow">
+        <div class="carcard-status">${esc(statusLine)}</div>
+        ${plate ? `<span class="plate-badge" aria-label="차량번호 ${esc(plate)}">${esc(plate)}</span>` : ''}
+      </div>
+      ${photoHtml}
       <div class="carcard-gps ${on ? 'on' : ''}">
         <span class="gps-lbl">📍 GPS 공유 <b>${on ? 'ON' : 'OFF'}</b><span class="gps-ago" id="gpsStatus">${esc(gpsShort(c))}</span></span>
         <button class="switch ${on ? 'on' : ''}" data-act="a-gps" role="switch" aria-checked="${on}" aria-label="${esc(c.label)} GPS 위치 공유 켜기/끄기"><span class="knob"></span></button>
+      </div>
+      <div class="carnote carplate">
+        <div class="carnote-lbl">🔢 차량번호 <span>· 탑승자 번호표에 표시돼요</span></div>
+        <div class="carnote-row">
+          <input id="carPlateInput" maxlength="12" placeholder="예: 12가 3456" value="${esc(plate)}" autocomplete="off">
+          <button class="mini-btn" data-act="a-plate-save">저장</button>
+        </div>
       </div>
       <div class="carnote">
         <div class="carnote-lbl">📝 1줄 쪽지 <span>· 탑승자 번호표에 바로 표시돼요</span></div>
@@ -1972,18 +2330,32 @@ function stopTimeChipsAdmin(stopId, dir = dirOf(state.car)) {
       <div class="time-chips cols4">${chips}</div>
     </div>`;
 }
-// 운영 시간 설정: 기본은 한 줄 요약 토글, 눌렀을 때만 시간대 버튼 펼침
+// 운영 시간 설정: 기본은 한 줄 요약 토글, 눌렀을 때만 시간대·세부역 버튼 펼침
+function subStopChipsAdmin(stopId) {
+  const all = subStopsOf(stopId); if (!all.length) return '';
+  const chips = all.map(n => {
+    const on = subStopOn(stopId, n);
+    return `<button class="time-chip sm substop-admin-chip ${on ? 'sel' : 'off'}" data-act="a-substop" data-stop="${stopId}" data-v="${esc(n)}" aria-pressed="${on}">${esc(n)}${on ? '' : '<span class="tc-off">OFF</span>'}</button>`;
+  }).join('');
+  return `<div class="flow-times substop-admin">
+      <div class="ft-lbl"><span class="ft-t">📍 경유 세부역 ON/OFF</span><span class="ft-btns"><button data-act="a-substop-all" data-stop="${stopId}" data-val="all">전체 ON</button><button data-act="a-substop-all" data-stop="${stopId}" data-val="none">전체 OFF</button></span></div>
+      <div class="time-chips substop-grid">${chips}</div>
+      <p class="hint">ON 한 세부역만 탑승자 예약 화면에 선택지로 보여요.</p>
+    </div>`;
+}
 function hoursToggle(stopId, dir) {
   const d = dir || 'toCampus';
   const all = slotsForDir(d);
   const openCnt = openSlotsOf(stopId, d).length;
+  const subs = subStopsOf(stopId);
+  const subOn = subs.filter(n => subStopOn(stopId, n)).length;
   const open = !!state.timeOpen;
   return `<button class="hours-toggle" data-act="a-toggletimes" aria-expanded="${open}">
       <span>⏰ 운영 시간 설정</span>
-      <span class="ht-sum">열린 시간 ${openCnt}/${all.length}</span>
+      <span class="ht-sum">열린 시간 ${openCnt}/${all.length}${subs.length ? ` · 세부역 ${subOn}/${subs.length}` : ''}</span>
       <span class="chev ${open ? 'up' : ''}">${ICON.chevDown}</span>
     </button>
-    ${open ? `<div class="hours-panel">${stopTimeChipsAdmin(stopId, d)}</div>` : ''}`;
+    ${open ? `<div class="hours-panel">${subStopChipsAdmin(stopId)}${stopTimeChipsAdmin(stopId, d)}</div>` : ''}`;
 }
 function pureWaiting(id, dir) {
   return state.bookings.filter(b => b.stopId === id && b.status === 'waiting' && dirOf(b) === dir);
@@ -2038,7 +2410,7 @@ function adminBoarding() {
   const allSel = sel.length === list.length;
   const chips = list.map(b => {
     const on = !state.deselected.has(b.id);
-    return `<button class="chip ${on ? 'on' : 'off'}" data-act="a-chip" data-id="${b.id}" aria-pressed="${on}"><span class="c-no">${b.no}번</span>${slotTag(b)}<span class="c-pax">${b.pax}명</span><span class="rc-badge ${b.reconfirmed ? 'ok' : ''}">${b.reconfirmed ? '✅ 타러옴' : '대기'}</span>${on ? ICON.check : ''}</button>`;
+    return `<button class="chip ${on ? 'on' : 'off'}" data-act="a-chip" data-id="${b.id}" aria-pressed="${on}"><span class="c-no">${b.no}번</span>${slotTag(b)}${b.subStop ? `<span class="c-sub">${esc(b.subStop)}</span>` : ''}<span class="c-pax">${b.pax}명</span><span class="rc-badge ${b.reconfirmed ? 'ok' : ''}">${b.reconfirmed ? '✅ 타러옴' : '대기'}</span>${on ? ICON.check : ''}</button>`;
   }).join('');
   const emptyMsg = isHome
     ? '대운동장으로 귀가하는 대기 번호가 없어요. 번호 없이 탄 사람만 계산해 출발할 수 있어요.'
@@ -2139,7 +2511,7 @@ function adminIdle() {
     const sel = !!pick && pick.id === r.s.id;
     const carTxt = r.here.length ? `${r.here.map(c => c.label).join(' · ')} 배차됨` : '';
     return `<button class="idle-row ${r.pax ? 'has' : ''} ${sel ? 'sel' : ''} ${sm ? 'sm' : ''}" data-act="a-idle-row" data-id="${r.s.id}" data-dir="${dir}" aria-pressed="${sel}">
-        <div><div class="ir-name">${esc(r.s.name)}</div>${sm || isHome ? '' : `<div class="ir-detail">📍 ${esc(r.s.detail)}</div>`}</div>
+        <div><div class="ir-name">${esc(r.s.name)}${isStopHidden(r.s.id) ? ' <span class="smc-state off">숨김</span>' : ''}</div>${sm || isHome ? '' : `<div class="ir-detail">📍 ${esc(r.s.detail)}</div>`}</div>
         <div class="ir-side"><div class="ir-wait ${r.pax ? '' : 'none'}">${r.pax ? `${r.pax}명 대기${r.teams > 1 ? ` · ${r.teams}팀` : ''}` : '대기 없음'}</div>${carTxt ? `<div class="ir-cars">${esc(carTxt)}</div>` : ''}</div>
       </button>`;
   };
@@ -2176,7 +2548,7 @@ function districtSection() {
     if (stS.pax) parts.push(`🏫 ${stS.pax}명`);
     if (stH.pax) parts.push(`🏠 ${stH.pax}명`);
     return `<button class="dist-card ${cur ? 'cur' : ''}" data-act="a-district" data-id="${s.id}">
-      <div class="dc-top"><span class="dname">${s.name}</span>${here.length ? `<span class="dtag">${here.length}대 배차</span>` : ''}</div>
+      <div class="dc-top"><span class="dname">${s.name}</span>${isStopHidden(s.id) ? '<span class="dtag off">숨김</span>' : ''}${here.length ? `<span class="dtag">${here.length}대 배차</span>` : ''}</div>
       <div class="dmeta">${st.pax ? `${st.teams}팀 · ${st.pax}명 대기` : '대기 없음'}</div>
       <div class="dnums">${parts.length ? parts.join(' · ') : '—'}</div>
       ${here.length ? `<div class="dcars">${here.map(c => esc(c.label) + (dirOf(c) === 'toHome' ? ' 귀가' : '')).join(' · ')} 배차됨</div>` : ''}
@@ -2645,30 +3017,42 @@ function saveContact(v) {
   render();
   toast(t ? '비상 오픈채팅/연락처를 저장했어요 · 탑승자 화면에 버튼이 떠요' : '비상 연락처를 지웠어요');
 }
-function openStopDetailsModal() {
-  const rows = STOPS.map(s => `<label class="field"><span>${esc(s.name)} <em>${s.custom ? '(추가 거점)' : ''}</em></span><input data-stopdetail="${esc(s.id)}" maxlength="60" value="${esc(s.detail)}" autocomplete="off"></label>`).join('');
-  openModal(`<div class="modal-back" data-mact="backdrop"><div class="modal-card" role="dialog" aria-modal="true">
-      <div class="mc-head"><h3>📍 거점 집결지 안내 수정</h3><button class="x" data-mact="close" aria-label="닫기">${ICON.x}</button></div>
-      <p class="mc-sub" style="margin-top:0">탑승자 거점 선택·번호표에 한 줄로 선명하게 보여요. 예: 수원역 4번 출구 택시승강장 앞</p>
-      ${rows}
-      <div class="btn-row" style="margin-top:14px">
-        <button class="btn btn-ghost" data-mact="close">취소</button>
-        <button class="btn btn-primary grow" data-mact="stopdetails-save">저장</button>
+function stopManageRowHtml(s) {
+  const hidden = isStopHidden(s.id);
+  const subs = subStopsOf(s.id);
+  const subChips = subs.map(n => {
+    const on = subStopOn(s.id, n);
+    return `<span class="sm-sub ${on ? 'on' : ''}">${esc(n)}<button class="sub-x" data-mact="substop-del" data-id="${esc(s.id)}" data-v="${esc(n)}" aria-label="${esc(n)} 세부역 제거">×</button></span>`;
+  }).join('');
+  return `<div class="stop-manage-card ${hidden ? 'is-hidden' : ''}" data-stopcard="${esc(s.id)}">
+      <div class="smc-top">
+        <div class="smc-title">${s.custom ? '➕' : '📍'} ${esc(s.name)} <span class="smc-state ${hidden ? 'off' : 'on'}">${hidden ? '숨김 OFF' : 'ON'}</span></div>
+        <div class="smc-btns">
+          <button class="mini-btn ${hidden ? '' : 'ghost-mini'}" data-mact="stop-toggle" data-id="${esc(s.id)}">${hidden ? '다시 ON' : '숨기기 OFF'}</button>
+          ${s.custom ? `<button class="mini-btn danger-mini" data-mact="stop-delete" data-id="${esc(s.id)}">🗑️ 완전 삭제</button>` : ''}
+        </div>
       </div>
-    </div></div>`);
+      <label class="smc-field"><span>거점 이름</span><input id="smName-${esc(s.id)}" maxlength="14" value="${esc(s.name)}" autocomplete="off"></label>
+      <label class="smc-field"><span>세부 집결지 문구</span><input id="smDetail-${esc(s.id)}" maxlength="60" value="${esc(s.detail)}" placeholder="예: 수원역 4번 출구 택시승강장 앞" autocomplete="off"></label>
+      <button class="mini-btn smc-save" data-mact="stop-save" data-id="${esc(s.id)}">이름 · 문구 저장</button>
+      <div class="smc-subs">
+        <div class="smc-sub-lbl">세부 경유역 <span>· 탑승자 예약 모달에 선택지로 보여요</span></div>
+        <div class="smc-sub-list">${subChips || '<span class="smc-sub-empty">세부역 없음</span>'}</div>
+        <div class="carnote-row">
+          <input id="smSub-${esc(s.id)}" maxlength="16" placeholder="세부역 이름 (예: 태평역)" autocomplete="off">
+          <button class="mini-btn" data-mact="substop-add" data-id="${esc(s.id)}">+ 세부역 추가</button>
+        </div>
+      </div>
+    </div>`;
 }
-function saveStopDetailsModal() {
-  const u = {}; const next = Object.assign({}, state.stopDetails);
-  modalRoot.querySelectorAll('[data-stopdetail]').forEach(inp => {
-    const id = inp.dataset.stopdetail; const v = inp.value.trim().slice(0, 60);
-    const def = (STOPS.find(s => s.id === id) || {}).defaultDetail || '';
-    if (v && v !== def) { next[id] = v; u['meta/stopDetails/' + id] = v; }
-    else if (next[id]) { delete next[id]; u['meta/stopDetails/' + id] = null; }
-  });
-  state.stopDetails = next;
-  applyStopDetails(next);
-  if (Object.keys(u).length) fbUpdate(u);
-  closeModal(); render(); toast('거점 집결지 안내를 저장했어요');
+function openStopManageModal() {
+  const rows = STOPS.map(stopManageRowHtml).join('');
+  openModal(`<div class="modal-back" data-mact="backdrop"><div class="modal-card stop-manage" role="dialog" aria-modal="true">
+      <div class="mc-head"><h3>📍 거점 · 세부역 관리</h3><button class="x" data-mact="close" aria-label="닫기">${ICON.x}</button></div>
+      <p class="mc-sub" style="margin-top:0">거점 이름·집결지 문구·세부 경유역을 고치고, <b>숨기기 OFF</b>로 탑승자 화면·지도에서 감출 수 있어요. 추가한 거점은 <b>완전 삭제</b>도 돼요.</p>
+      <div class="stop-manage-list">${rows}</div>
+      <div class="btn-row" style="margin-top:14px"><button class="btn btn-ghost full" data-mact="close">확인</button></div>
+    </div></div>`);
 }
 function recordTripStats(car, stopId, pax) {
   if (!pax) return;
@@ -2853,6 +3237,8 @@ async function createBooking(name, phone4) {
   const dir = state.pDir;
   const slot = state.timeSlot;
   if (!slot || !isSlotOpen(stopId, slot) || !slotsForDir(dir).includes(slot)) { closeModal(); render(); toast('운영 중인 시간대를 골라 주세요'); return; }
+  ensurePassengerSubStop();
+  const subStop = enabledSubStops(stopId).includes(state.subStop) ? state.subStop : null;
   const car = state.cars.find(c => c.status === 'boarding' && c.currentStop === stopId && dirOf(c) === dir && carAssignedPax(c, stopId) + state.pax <= c.seats) || null;
   const assigned = !!car;
   const id = fbRoot ? fbRoot.child('bookings').push().key : ('b-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6));
@@ -2875,6 +3261,7 @@ async function createBooking(name, phone4) {
       id, no, stopId, dir, timeSlot: slot, pax: state.pax, name: name || null, phone4: phone4 || null,
       status: assigned ? 'assigned' : 'waiting', carId: assigned ? car.id : null, createdAt: Date.now()
     };
+    if (subStop) b.subStop = subStop;
     state.myId = id; DataAdapter.saveMyBookingId(id);
     if (fbRoot) {
       await fbRoot.child('bookings/' + id).set(b);
@@ -2889,7 +3276,7 @@ async function createBooking(name, phone4) {
     render();
     focusStop(stopId);
     toast(`${no}번 번호표를 받았어요`);
-    if (assigned) setTimeout(() => toast(`${no}번 · 지금 ${dir === 'toHome' ? '대운동장' : stopById(stopId).name}에 있는 ${car.name}로 오세요`, 2600), 1200);
+    if (assigned) setTimeout(() => toast(`${no}번 · 지금 ${dir === 'toHome' ? '대운동장' : stopLabelOf(stopId, subStop)}에 있는 ${car.name}로 오세요`, 2600), 1200);
   } catch (e) {
     state._bookPending = false;
     state.myId = null; DataAdapter.saveMyBookingId(null);
@@ -2905,7 +3292,7 @@ function cancelMyBooking() {
   if (!b || b.status === 'riding' || b.status === 'done') { closeModal(); return; }
   b.status = 'cancelled'; b.cancelledAt = Date.now();
   stopPaxGps('booking', b.id, true);
-  state.myId = null; state.pStop = b.stopId; state.pDir = dirOf(b); state.timeSlot = b.timeSlot || state.timeSlot;
+  state.myId = null; state.pStop = b.stopId; state.pDir = dirOf(b); state.timeSlot = b.timeSlot || state.timeSlot; state.subStop = b.subStop || null;
   ensurePassengerSlot();
   saveBookings(); DataAdapter.saveMyBookingId(null);
   closeModal();
@@ -2927,17 +3314,34 @@ function confirmModal({ title, body, confirmText, cancelText = '닫기', danger 
       </div>
     </div></div>`);
 }
+function subStopChipsPassenger(stopId) {
+  const en = enabledSubStops(stopId);
+  if (!en.length) return '';
+  if (!en.includes(state.subStop)) state.subStop = en[0];
+  const chips = en.map(n => {
+    const on = n === state.subStop;
+    return `<button class="substop-chip ${on ? 'on' : ''}" data-mact="bk-substop" data-v="${esc(n)}" aria-pressed="${on}">${esc(n)}</button>`;
+  }).join('');
+  return `<div class="field substop-field"><span>세부 탑승지 <em>(경유 역 · 인근 동선)</em></span><div class="substop-chips">${chips}</div></div>`;
+}
+function bkStopLabelHtml() {
+  const s = stopById(state.pStop);
+  const lbl = stopLabelOf(state.pStop, state.subStop);
+  return state.pDir === 'toHome' ? `대운동장 → ${esc(lbl)}` : esc(lbl);
+}
 function openBookingModal() {
   const s = stopById(state.pStop);
   const isHome = state.pDir === 'toHome';
   if (!state.timeSlot) { toast('운영 중인 시간대를 골라 주세요'); return; }
+  ensurePassengerSubStop();
   openModal(`<div class="modal-back" data-mact="backdrop"><div class="modal-card" role="dialog" aria-modal="true">
       <div class="mc-head"><h3>예약 확인</h3><button class="x" data-mact="close" aria-label="닫기">${ICON.x}</button></div>
       <div class="bk-sum">
-        <div class="bk-row"><span>${isHome ? '도착' : '탈 곳'}</span><b>${isHome ? `대운동장 → ${s.name}` : s.name}</b><em>${isHome ? '대운동장 출발' : s.detail}</em></div>
+        <div class="bk-row"><span>${isHome ? '도착' : '탈 곳'}</span><b id="bkStopLabel">${bkStopLabelHtml()}</b><em>${isHome ? '대운동장 출발' : (state.subStop ? '' : esc(s.detail))}</em></div>
         <div class="bk-row"><span>시간</span><b>${esc(state.timeSlot)}</b><em>${isHome ? '귀가행' : '학교행'}</em></div>
         <div class="bk-row"><span>인원</span><b>${state.pax}명</b></div>
       </div>
+      ${subStopChipsPassenger(state.pStop)}
       <label class="field"><span>이름 <em>(선택)</em></span><input id="bkName" maxlength="12" placeholder="예: 김지수" autocomplete="off"></label>
       <label class="field"><span>연락처 뒷4자리 <em>(선택)</em></span><input id="bkPhone" inputmode="numeric" maxlength="4" placeholder="예: 1234" autocomplete="off"></label>
       <p class="bk-note">번호는 예약 순서대로 발급돼요. 기사가 번호로 확인해요.</p>
@@ -2977,7 +3381,7 @@ function openStopPicker() {
     const isCur = curSame && cur === s.id;
     const openList = openSlotsOf(s.id, dir);
     return `<button class="pick-row ${isCur ? 'cur' : ''}" data-mact="pick" data-id="${s.id}">
-      <div><div class="pr-name">${s.name}</div><div class="pr-detail">${isHome ? '대운동장 출발 → ' + s.name : s.detail} · ${distText(s)}</div>
+      <div><div class="pr-name">${s.name}${isStopHidden(s.id) ? ' <span class="smc-state off">숨김</span>' : ''}</div><div class="pr-detail">${isHome ? '대운동장 출발 → ' + s.name : s.detail} · ${distText(s)}</div>
         <div class="pr-times">🏫 ${stS.pax}명 · 🏠 ${stH.pax}명 · ${openList.length ? '열린 시간 ' + openList.length + '개' : '<span class="pr-closed">열린 시간 없음</span>'}</div></div>
       <div class="pr-side"><div class="pr-wait ${st.pax ? '' : 'none'}">${isHome ? '귀가 ' : ''}${st.pax ? st.pax + '명 대기' : '대기 없음'}</div>${isCur ? '<span class="pr-tag">지금 여기</span>' : ''}</div>
     </button>`;
@@ -3100,7 +3504,7 @@ function openMenu() {
   const adminRows = authed ? `
       <button class="menu-row" data-mact="m-carlist">🚗 차량 관리<span>${state.cars.length}대 · 추가 · 수정 · 삭제</span></button>
       <button class="menu-row" data-mact="m-stoptimes">🕒 거점 탑승 시간 설정<span>학교행 · 귀가행 시간대 ON/OFF</span></button>
-      <button class="menu-row" data-mact="m-stopdetails">📍 거점 집결지 안내 수정<span>8개 거점 만남 장소 문구</span></button>
+      <button class="menu-row" data-mact="m-stopdetails">📍 거점 · 세부역 관리<span>이름·집결지 수정 · 숨기기 · 삭제 · 세부역 편집</span></button>
       <button class="menu-row" data-mact="m-contact">💬 비상 오픈채팅/연락처 설정<span>${state.contactUrl ? '설정됨 · 탑승자 화면에 버튼 표시' : '미설정 · 탑승자 버튼 숨김'}</span></button>
       <button class="menu-row" data-mact="m-stats">📊 운행 실적 요약<span>총 ${state.stats && state.stats.totalTrips || 0}회 · ${state.stats && state.stats.totalPassengers || 0}명</span></button>
       <button class="menu-row" data-mact="m-inquiries">🙋 탑승 문의 내역<span>${(() => { const n = state.inquiries.filter(q => q.status === 'pending').length; return n ? n + '건 대기' : '대기 없음'; })()}</span></button>
@@ -3142,6 +3546,7 @@ function openCarModal(carId) {
   openModal(`<div class="modal-back" data-mact="backdrop"><div class="modal-card" role="dialog" aria-modal="true">
       <div class="mc-head"><h3>${c ? '차량 수정' : '차량 추가'}</h3><button class="x" data-mact="close" aria-label="닫기">${ICON.x}</button></div>
       <label class="field"><span>차량 이름 <em>(앞의 "N호차"가 호차 표시로 쓰여요)</em></span><input id="carName" maxlength="24" value="${esc(c ? c.name : label + ' ')}" placeholder="예: ${label} 흰색 카니발"></label>
+      <label class="field"><span>차량번호 <em>(선택 · 탑승자 번호표에 번호판 배지로 표시)</em></span><input id="carPlate" maxlength="12" value="${esc(c ? (c.plate || '') : '')}" placeholder="예: 12가 3456" autocomplete="off"></label>
       <label class="field"><span>차종</span><input id="carModel" maxlength="20" value="${esc(c ? (c.model || '') : '')}" placeholder="예: 카니발"></label>
       <label class="field"><span>탑승 가능 좌석 수 <em>(1~12석)</em></span><input id="carSeats" type="number" inputmode="numeric" min="1" max="12" value="${c ? c.seats : 4}"></label>
       ${stopField}
@@ -3170,7 +3575,9 @@ function openInfo() {
         <li><b>관리자 화면</b> — 관리자 탭을 누르면 4자리 PIN(기본 1230)을 물어요. 차량 칩을 골라 <b>거점 · 방향 고르고 배차하기</b> → <b>번호 칩</b>으로 안 온 번호를 빼고 <b>N명 태우고 출발</b> → <b>도착 · 하차 완료</b> 순서로 운영해요.</li>
         <li><b>기사님 전용 링크</b> — 주소 뒤에 <b>?car=1 ~ ?car=10</b> 을 붙이면 그 호차의 기사님 화면이 최상단에 바로 열려요. (예: .../suwon-carpool/?car=3 = 3호차)</li>
         <li><b>새 예약 알림</b> — 관리자·기사 화면에 새 예약이 들어오면 알림음 + 진동 + 상단 배너 + (허용 시) 시스템 알림이 울려요. 오른쪽 위 🔔 버튼으로 알림음 ON/OFF.</li>
-        <li><b>거점 집결지 안내</b> — 거점 선택·번호표에 <b>📍 집결지 한 줄 안내</b>가 선명하게 보여요. 메뉴 → <b>거점 집결지 안내 수정</b>에서 문구를 바꿀 수 있고, 메뉴 → <b>비상 오픈채팅/연락처 설정</b>에 URL·연락처를 넣으면 탑승자 화면에 <b>💬 못 찾겠어요 / 오픈채팅</b> 버튼이 떠요.</li>
+        <li><b>차량 사진·차량번호</b> — 기사·관리자 차량 카드에서 <b>📷 차량 사진 등록/변경</b>(휴대폰 카메라·앨범, 640px·JPEG로 자동 압축)과 <b>🔢 차량번호</b>를 넣을 수 있어요. 배차된 탑승자 번호표에 <b>🚗 이 차량에 타세요</b> 사진과 번호판 배지가 바로 보이고, 탭하면 크게 볼 수 있어요.</li>
+        <li><b>세부 경유역</b> — 거점마다 인근 동선 역(예: 성남 → 가천대역·태평역·모란역·야탑역)을 예약 모달에서 고를 수 있어요. <b>⏰ 운영 시간 설정</b> 패널의 <b>📍 경유 세부역 ON/OFF</b>로 켜둔 역만 탑승자에게 보여요.</li>
+        <li><b>거점 집결지 안내</b> — 거점 선택·번호표에 <b>📍 집결지 한 줄 안내</b>가 선명하게 보여요. 메뉴 → <b>거점 · 세부역 관리</b>에서 거점 이름·집결지 문구를 고치고, 거점을 <b>숨기기 OFF</b>(탑승자 화면·지도에서 숨김)하거나 추가 거점을 <b>완전 삭제</b>할 수 있어요. 메뉴 → <b>비상 오픈채팅/연락처 설정</b>에 URL·연락처를 넣으면 탑승자 화면에 <b>💬 못 찾겠어요 / 오픈채팅</b> 버튼이 떠요.</li>
         <li><b>시간대 문의 · 짧은 채팅 · 추가 거점 요청</b> — 닫힌 시간대를 누르면 <b>탑승 가능 문의</b>를 보내고 관리자가 <b>✅ 시간 열기 / ❌ 불가</b>로 답해요. 문의 카드에서 <b>1:1 짧은 채팅</b>도 실시간으로 오가요. <b>➕ 추가 거점 요청</b>은 관리자가 <b>✅ 거점 열기</b>를 누르면 지도·거점 목록에 바로 추가돼요.</li>
         <li><b>탑승 재확인 · GPS 공유</b> — 배차된 탑승자 번호표의 <b>🙋 지금 타러 가요!</b>를 누르면 기사 명단에 <b>✅ 타러옴</b> 배지가 붙어요. 번호표·문의 카드의 <b>📍 내 위치(GPS) 공유</b>를 켜면 기사님 지도에 보라색 탑승자 핀이 실시간으로 보여요.</li>
         <li><b>소소한 강조</b> — 차량이 5분 이하로 가까우면 <b>🔥 곧 도착 · N분 전</b>, 좌석이 1석 남으면 <b>⚡ 마감 임박 (1석 남음)</b> 배지가 떠요. 메뉴 → <b>운행 실적 요약</b>에서 도착 완료마다 누적된 운행 횟수·수송 인원을 볼 수 있어요.</li>
@@ -3189,12 +3596,14 @@ function resetSeed() {
   state.customStops = {};
   const cars = seedCars();
   const stopTimes = seedStopTimes();
-  if (fbRoot) fbUpdate({ bookings: null, notes: null, cars: toMap(cars), stopTimes, inquiries: null, customStops: null, stats: null, 'meta/seq': 1, 'meta/notice': null, 'meta/contactUrl': null, 'meta/stopDetails': null });
+  if (fbRoot) fbUpdate({ bookings: null, notes: null, cars: toMap(cars), stopTimes, inquiries: null, customStops: null, stats: null, subStopsEnabled: null, customSubStops: null, hiddenStops: null, 'meta/seq': 1, 'meta/notice': null, 'meta/contactUrl': null, 'meta/stopDetails': null, 'meta/stopNames': null });
   Object.keys(paxGpsWatches).forEach(k => { try { navigator.geolocation.clearWatch(paxGpsWatches[k]); } catch (e) {} delete paxGpsWatches[k]; });
   state.bookings = []; state.cars = cars; state.carId = cars[0].id; state.seq = 1; state.myId = null;
   state.stopTimes = stopTimes; state.notice = null; state.carNotes = {}; state.bookingNotes = {};
   state.inquiries = []; state.myInquiryIds = []; state._pendingInq = {}; state.stats = {}; state.inqChatId = null;
   state.contactUrl = ''; state.stopDetails = {}; applyStopDetails({});
+  state.stopNames = {}; applyStopNames({}); state.hiddenStops = {}; state.customSubStops = {};
+  state.subStopsEnabled = {}; state.subStop = null; state.photoTarget = null;
   state.pStop = 'suwon'; state.pDir = 'toCampus'; state.timeSlot = '14시'; state.pax = 1;
   state.pickDir = 'toCampus'; state.stModalStop = 'suwon';
   state.deselected = new Set(); state.walkin = 0; state.me = null; state.distOpen = false;
@@ -3317,6 +3726,16 @@ sheet.addEventListener('click', e => {
     case 'a-carchip': selectCar(el.dataset.id); break;
     case 'a-caradd': openCarModal(null); break;
     case 'a-gps': toggleGps(); break;
+    case 'a-photo-view': openCarPhotoModal(state.car && state.car.id); break;
+    case 'a-photo-del': {
+      const cid = state.car && state.car.id; const cc = carById(cid); if (!cc) break;
+      confirmModal({ title: `${cc.label} 차량 사진을 삭제할까요?`, body: '탑승자 번호표에서도 사라지고, 다시 등록할 수 있어요.', confirmText: '사진 삭제', cancelText: '취소', danger: true, onConfirm: () => { closeModal(); deleteCarPhoto(cid); } });
+      break;
+    }
+    case 'a-plate-save': { const inp = document.getElementById('carPlateInput'); if (state.car) saveCarPlate(state.car.id, inp ? inp.value : ''); break; }
+    case 'p-photo-view': { const b = myBooking(); if (b && b.carId) openCarPhotoModal(b.carId); break; }
+    case 'a-substop': toggleSubStop(el.dataset.stop, el.dataset.v); break;
+    case 'a-substop-all': setSubStops(el.dataset.stop, el.dataset.val); break;
     case 'sheet-toggle': cycleSheet(); break;
     case 'a-carnote-save': { const inp = document.getElementById('carNoteInput'); if (state.car) saveCarNote(state.car.id, inp ? inp.value : ''); break; }
     case 'p-note-save': { const b = myBooking(); const inp = document.getElementById('bookingNoteInput'); if (b) saveBookingNote(b.id, inp ? inp.value : ''); break; }
@@ -3326,8 +3745,31 @@ sheet.addEventListener('click', e => {
 sheet.addEventListener('change', e => {
   if (!e.target || !e.target.id) return;
   if (e.target.id === 'carNoteInput' && state.car) saveCarNote(state.car.id, e.target.value);
+  if (e.target.id === 'carPlateInput' && state.car) saveCarPlate(state.car.id, e.target.value);
   if (e.target.id === 'bookingNoteInput') { const b = myBooking(); if (b) saveBookingNote(b.id, e.target.value); }
 });
+// 차량 사진 등록: 숨은 file input 하나를 카드의 label(for=carPhotoInput) 이 연다
+(function bindCarPhotoInput() {
+  const inp = document.getElementById('carPhotoInput');
+  if (!inp) return;
+  document.addEventListener('click', e => {
+    const lb = e.target && e.target.closest ? e.target.closest('label[for="carPhotoInput"]') : null;
+    if (lb) state.photoTarget = state.car ? state.car.id : null;
+  }, true);
+  inp.addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    const targetId = state.photoTarget || (state.car && state.car.id);
+    try { e.target.value = ''; } catch (err) {}
+    if (!f || !targetId) return;
+    if (!/^image\//i.test(f.type || '')) { toast('이미지 파일만 등록할 수 있어요'); return; }
+    toast('사진을 640px로 자동 압축해 등록하는 중…');
+    processCarPhoto(f, dataUrl => {
+      state.photoTarget = null;
+      if (!dataUrl) { toast('사진을 불러오지 못했어요 · 다른 사진으로 다시 시도해 주세요'); return; }
+      setCarPhoto(targetId, dataUrl);
+    });
+  });
+})();
 // 알림 배너 닫기
 (function bindAlertClose() {
   const el = document.getElementById('alertBar');
@@ -3372,11 +3814,34 @@ modalRoot.addEventListener('click', e => {
   if (act === 'inq-approve') { approveInquiry(el.dataset.id); return; }
   if (act === 'inq-reject') { rejectInquiry(el.dataset.id); return; }
   if (act === 'inq-open') { openInqChatModal(el.dataset.id); return; }
+  if (act === 'bk-substop') {
+    state.subStop = el.dataset.v || null;
+    modalRoot.querySelectorAll('.substop-chip').forEach(b => { const on = b.dataset.v === state.subStop; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    const lbl = document.getElementById('bkStopLabel'); if (lbl) lbl.innerHTML = bkStopLabelHtml();
+    return;
+  }
   if (act === 'm-contact') { openContactModal(); return; }
   if (act === 'contact-save') { saveContact(($('#contactInput') || {}).value || ''); closeModal(); return; }
   if (act === 'contact-clear') { saveContact(''); closeModal(); return; }
-  if (act === 'm-stopdetails') { openStopDetailsModal(); return; }
-  if (act === 'stopdetails-save') { saveStopDetailsModal(); return; }
+  if (act === 'm-stopdetails') { openStopManageModal(); return; }
+  if (act === 'stop-toggle') { toggleHiddenStop(el.dataset.id); return; }
+  if (act === 'stop-delete') {
+    const s = stopById(el.dataset.id); if (!s || !s.custom) return;
+    confirmModal({ title: `${s.name} 거점을 완전히 삭제할까요?`, body: '이 거점의 대기 번호는 취소되고 지도·탑승자 목록에서 사라져요. 되돌릴 수 없어요.', confirmText: '거점 삭제', cancelText: '취소', danger: true, onConfirm: () => { deleteCustomStop(s.id); openStopManageModal(); } });
+    return;
+  }
+  if (act === 'stop-save') {
+    const id = el.dataset.id;
+    const nmIn = document.getElementById('smName-' + id), dtIn = document.getElementById('smDetail-' + id);
+    if (saveStopInfo(id, nmIn ? nmIn.value : '', dtIn ? dtIn.value : '')) openStopManageModal();
+    return;
+  }
+  if (act === 'substop-add') {
+    const id = el.dataset.id; const inp = document.getElementById('smSub-' + id);
+    if (addSubStop(id, inp ? inp.value : '')) openStopManageModal();
+    return;
+  }
+  if (act === 'substop-del') { removeSubStop(el.dataset.id, el.dataset.v); openStopManageModal(); return; }
   if (act === 'm-stats') { openStatsModal(); return; }
   if (act === 'stats-reset') { resetStats(); return; }
   if (act === 'm-inquiries') { openInqListModal(); return; }
@@ -3432,12 +3897,15 @@ modalRoot.addEventListener('click', e => {
     const seats = parseInt($('#carSeats').value, 10);
     const stopEl = $('#carStop');
     const stopVal = stopEl ? stopEl.value : null;
+    const plateEl = $('#carPlate');
+    const plateVal = plateEl ? normalizePlate(plateEl.value) : '';
     const err = $('#carErr');
     if (!nm) { err.hidden = false; err.textContent = '차량 이름을 입력해 주세요.'; return; }
     if (!seats || seats < 1 || seats > 12) { err.hidden = false; err.textContent = '좌석 수는 1~12 사이로 입력해 주세요.'; return; }
     if (id) {
       const c = carById(id); if (!c) return;
       c.name = nm; c.model = model; c.seats = seats;
+      if (plateVal) c.plate = plateVal; else delete c.plate;
       const m = nm.match(/^(\d+호차)/); if (m) c.label = m[1];
       c.lastUpdate = Date.now();
       if (stopVal !== null && c.status !== 'driving') {
@@ -3462,6 +3930,7 @@ modalRoot.addEventListener('click', e => {
       const idx = state.cars.reduce((mx, x) => Math.max(mx, parseInt(x.label, 10) || 0), 0) + 1;
       const label = m ? m[1] : (idx + '호차');
       const nc = { id: 'car-' + Date.now().toString(36), label, name: nm, color: '', model, dir: 'toCampus', seats, status: 'idle', currentStop: null, tripPax: 0, tripWalkin: 0, tripFrom: null, lastUpdate: Date.now(), gpsSharing: false, lat: null, lng: null, gpsUpdatedAt: null };
+      if (plateVal) nc.plate = plateVal;
       state.cars.push(nc); state.carId = nc.id; state.deselected = new Set(); state.walkin = 0;
       DataAdapter.saveSelectedCar(nc.id);
       if (stopVal) { nc.status = 'boarding'; nc.currentStop = stopVal; assignWaitingToCar(nc, stopVal); }
